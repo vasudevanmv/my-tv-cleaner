@@ -21,6 +21,10 @@ on:
         description: "Comma-separated add-on folder names to build (empty = all)"
         type: string
         default: ""
+      publish_release:
+        description: "Publish signed app-full-release.apk to GitHub Releases"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -415,6 +419,31 @@ jobs:
             "$WORK/aligned.apk"
 
           "$BT/apksigner" verify --verbose --print-certs dist-apks/app-full-release.apk
+
+      - name: Publish signed APK to GitHub Release
+        if: steps.signing.outputs.enabled == 'true' && (github.event_name == 'schedule' || inputs.publish_release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHORT_SHA: ${{ steps.upstream.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          VER_NAME=$(sed -n 's/.*versionName *= *"\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
+          RELEASE_TAG="v${VER_NAME}"
+          APK="dist-apks/app-full-release.apk"
+          SHA_HEX=$(sha256sum "$APK" | cut -d' ' -f1)
+          NOTES=$(printf 'Signed My TV Cleaner **%s** synced with `Gathin23/cleanyourtv @ %s`.\n\n- Asset: `app-full-release.apk`\n- SHA-256: `%s`\n- Commit: `%s`' \
+            "$RELEASE_TAG" "$UPSTREAM_SHORT_SHA" "$SHA_HEX" "$GITHUB_SHA")
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK" --clobber
+            gh release edit "$RELEASE_TAG" --title "My TV Cleaner ${RELEASE_TAG}" --notes "$NOTES" --latest
+          else
+            gh release create "$RELEASE_TAG" "$APK" \
+              --target "$GITHUB_SHA" \
+              --title "My TV Cleaner ${RELEASE_TAG}" \
+              --notes "$NOTES" \
+              --latest
+          fi
 
       - name: Commit synced upstream updates to my-v1
         run: |

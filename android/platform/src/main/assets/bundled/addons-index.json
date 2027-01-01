@@ -10,10 +10,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25304,
-      "sha256": "f46dee65ece0d62c5bfa6df2fd8d81470f1a14bfcab2268418dd334bc9c3887e",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "8b7ec2929b1182c578f7ca7e01a9b0f3df2a958a1c984a113752dba81385a4a8",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "airplay-status",
@@ -23,10 +23,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
-      "sha256": "2a29e687a112a3eee201227a7944baec0783759422f7442ffc00a29e891597b0",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "826b380c871ae8de5a46d434a42d5a3593d59f315a0cd19ce3be68aeae76e0af",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "bluetooth-connect",
@@ -36,10 +36,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
-      "sha256": "bcd9cb7172e1c5330445e0847dc93d9939dfbe979e2d655be1c6a39c1c076965",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "47cc72e7aa3221b348e06ac6716efc9f679c0915432b1fb57ef1e6a7dbb0d188",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "bluetooth-toggle",
@@ -49,10 +49,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21388,
-      "sha256": "dfb81492d3623f45a0a9a71e3f0c9c0625c180384254fa5be4572697b752d20e",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "558f89e09b7942b77b23b26c8b98e386a6389eab2e2725f619a541f714b8e079",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "brightness",
@@ -62,10 +62,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 29400,
-      "sha256": "4dcb19005784bacec0ff4e17e4390afbb90a977c0ae256a9619c70e43da976b8",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "34de8a80100decd6850ddf49ede3909d91c8feca99498022dd3bac1514cbbc1f",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "continue-watching",
@@ -75,10 +75,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25416,
-      "sha256": "5c2e0f84b04d08cbb9947bd3859509580a4eb8a12ad9c3599da21fdef2aaf6b9",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "1c679519d46f925faa8b27d3be466ac0949fc5b93db191c3e9c92bdfdbc78aa3",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "cuckoo-clock",
@@ -88,10 +88,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 25136,
-      "sha256": "32e8f56037ba8657549240a63794a6598dc997b48cc799cefc71c441559c21fa",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "d6fae8f8105b586d7609844adbf7a909cb49e6af4ff960b6eadb7b4d19429b61",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "digital-rain",
@@ -101,10 +101,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 12848,
-      "sha256": "ef59e6bd6c37edbcbc4fbe8616fcd60d005adbd054cc33855dc79f9bc343f4be",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "85cbc67fff362fd82c19a38a226c4ef24875ab88e33a15c2f23d57da6c491ebc",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "files-card",
@@ -114,10 +114,10 @@
       "versionName": "0.1.3",
       "versionCode": "4",
       "size": 12904,
-      "sha256": "0b8754e6e44a0a3cfcbb78ee92e84d2b0c0db018cc54d3901ee5f4326dc03256",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "cc4e63602e45cb844fbcb7de5ad61b2bf69f41f20cafe9b08574988dd6d8117d",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "fireplace",
@@ -127,10 +127,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 29232,
-      "sha256": "2b0000da6ac4a6e6d203c2a87b0ce0c57623a50d560c2e4e5b883fc2c48e0bcd",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "4133db32254850e9cbfc998238b0853890af875e69db4d82159d40ecad217510",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "floating-clock",
@@ -140,10 +140,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 70304,
-      "sha256": "ef719733b07a06fb1e331dcb50675550395d8bcd132f1a2e4fee3f2dc2ac4ee6",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "76b0c6dda76749f95ca5b69a533196be5abf44dfd2ed9e6c0e9349784f050de9",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "frigate-glance",
@@ -153,10 +153,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 609020,
-      "sha256": "d9c80afbdd621abd5c5a1069507b10405ac12ef0b7e9ca3ee78b1cb68b0938a6",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "39f492a7e1129f33c1ea517143df1ca68075cad416c259d85dc8c203c96d2ff6",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "game-day",
@@ -166,10 +166,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 54312,
-      "sha256": "bf84dc168f8262fc6a59c799406a972558b728f74c2c659040bf186c28523290",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "69a0647ed43d6fe94d216eff82fa66525fe32701e592921bbcc1bb5dc7a7dfe0",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "haunted",
@@ -179,10 +179,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 979973,
-      "sha256": "7479cf1d3703427a0253d08304af6d07cbd7b8d8ef4b1ff6904fcab9694dfbc6",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "ea46d5ff18d72c8473640a97fd265e4ac520969048670c357c5cd4d9e0e2a769",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "headphones",
@@ -192,10 +192,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25248,
-      "sha256": "05fb167a822bfa06159461e718fb8894fb5e84bcfc51c067e9a7ff0025a4d9e4",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "2a3c21bce405951c7911aad9a0a880514509a5e834af738f03568302fc9f2ba2",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "hindi-panchang",
@@ -205,10 +205,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 1397968,
-      "sha256": "9ad454da48c96f33d8584c0591430d6ab7f2ec01887715081600856afa19f171",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "e65bd5849718fc322efbf57cfd1a387a37f22df52118181514de59b299e35b52",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "hindu-calendar",
@@ -218,10 +218,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 33272,
-      "sha256": "e1982c87246a2cef78d0abc13db99c373bbe14f9372fa0486591e7c54da4afa2",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "775f3eaf87c6cb389e951d4d834098ee205d7efc21769abce9e2b70011d8c93a",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "jain-panchang",
@@ -231,10 +231,10 @@
       "versionName": "1.1",
       "versionCode": "2",
       "size": 115371,
-      "sha256": "264798cc23be2fb08ddc76af5f974c39b54219e4d5365d9690e4dbd162e40e51",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "8a374886b421c56b911583d9e274be4915861d9a5cb4eff59272231d291c9dd1",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "jewish-calendar",
@@ -244,10 +244,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
-      "sha256": "95a888f49237491495ca54b19fc47dafecd019bb1eda1fdc57da64c28527a886",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "2a38ea4d18ff2830466a84ca8118180be962b5e5208f65efa1ef64fd50f04584",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "koi-pond",
@@ -257,10 +257,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 41520,
-      "sha256": "be66086a833f2081f803c35af0949e5bfd95c2f3f7ec512e6633fa448d0bdfc2",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "e18219df0a6ff3b63bb52565d688a69338b4abe83466d6e5115a94e3bc952bf6",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "lich-van-nien",
@@ -270,10 +270,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 501056,
-      "sha256": "44cd9457391941f17148021fb10b95fe15ead85112cd82bde0d655f9263a3717",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "90c2793534c8a26cdfe73f64412f0b82e3fb7c800b4321a893507acdbfd4fca6",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "marble-clock",
@@ -283,10 +283,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21040,
-      "sha256": "5b94081395f73534efa796480a75b28c05f65334cce103190c8fcca8e936f7b9",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "83fbfc029c077efd46ce028d5fe22d11901d07ef46f150bcf21d49a9ec0fc3bf",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "neon-dream",
@@ -296,10 +296,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21096,
-      "sha256": "3af5ec65d5019dd525f661082e4c56e23ab42effb9aa94912dfa6df98180c152",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "9b70acc84766639adcf1eca0599905e39f5f6fe09e1e3688ff85e3fa98327fcf",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "nepali-calendar",
@@ -309,10 +309,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
-      "sha256": "c387e7c2b6fcd48b08ebd5a9d7972d27e9cf303d3f3955c5865cb26afb867ac2",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "73bb01b5a0220a857ace84acc9016b97f1dc5e069e9a22f7cd7ef3d3e277b3f9",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "night-train",
@@ -322,10 +322,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 70192,
-      "sha256": "77c76df382b4001003f50d462efb24b197ad4c5e6b36614b66353e17762ee93e",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "22979d7f24bbf51440c5d3e48080c110f9e89d085e6756f61c9403c8098df6de",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "orrery",
@@ -335,10 +335,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 33390,
-      "sha256": "e77336a6da530855e8afb4d6db9789aed9a12d0d8326a1e174e26dd4a18f0028",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "a87163d24dfe405f1b8dd79d641d9bd97e07c145a730ee49535053270e17713b",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "photo-prints",
@@ -348,10 +348,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 82984,
-      "sha256": "240a8234c1eaf218ab7253dd993e886eb0458f4751a8a789d61e254e5cf17342",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "034f7bbc5d71cc28f8d5e74afed95fa8215374533bf66e525407bca6ab96fc91",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "prayer-times",
@@ -361,10 +361,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 168888,
-      "sha256": "81b4f35027ef11f592cb89c9be2beea243a6132073e7c7b65b0a05394ebff755",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "1b3231113c60888a523f1aacaaa11a903070ed6b17e98c7c7cb5662e038fab7b",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "preview-rows",
@@ -374,10 +374,10 @@
       "versionName": "0.1.0",
       "versionCode": "1",
       "size": 29400,
-      "sha256": "1b414fbeb1ed10dd6e0c1d8a2c0606b70a5143321a16912d714b300ff5f58fd2",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "5215f71c4d98338e750da20848393ebda65bf45f3deb8d45a4de961959fe49c5",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "quiet-hours",
@@ -387,10 +387,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 21152,
-      "sha256": "b9702a19ac6c4ed21682b04995c791c2568cf459a3fa10c93c188cddbff9ece1",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "36c0329119dff8bf7e084318069b6970a114d08dc7dc3c8981fb696c8ddb8e20",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "releases",
@@ -400,10 +400,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 33608,
-      "sha256": "108c0f8ea59176b098853afc88449630e94b611871bfdca8209a7d0477a55bd0",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "defb69968c45bbb3ae23801d638ba11c3c72c9b7ba77c0067a05c6c3e9b355a8",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "remote-access",
@@ -413,10 +413,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
-      "sha256": "0886052c77e200e2b2c1c57a0f44a3b3c2d4fee027b650c33d57f0991b319bed",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "b7c619d5f52692baf5be6a1c49940b5e49c609c3f221195f5e282a4b42d6bff2",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "scoreboard",
@@ -426,10 +426,10 @@
       "versionName": "1.0.0",
       "versionCode": "1",
       "size": 570559,
-      "sha256": "03e512b8ccb3e47c8f0b6d59b930561fb74f33328e1bf4ffd3aa854e10146357",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "b8ac81a5e4c23ee6082387622f28d911282984f8583e49da827aba012a5dfaa9",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "smart-home",
@@ -439,10 +439,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 29792,
-      "sha256": "e6ec6150217c016925e055fc78feaba11511e832f09bf749639167d029148b19",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "5a3f08152a75be3a4d98a1873c8380e6ebbc42f3c520282ef8000a13e0521f24",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "sound-check",
@@ -452,10 +452,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 46235,
-      "sha256": "ae5c742a4186565cd5a4da27256189a25eaf40e85573aec84b4f782bd51bdb27",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "1ac35e39433c5e1003acf7d2b8a4c351a7a173278952e86b2abbfc1f41dcac59",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "sources",
@@ -465,10 +465,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
-      "sha256": "b30c4b24630f53770e943945d8a9fac736acccb7606f694ee82d9117c5978808",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "7e86a62ca5902700a71df66b66acf1c4cc5086d8c9a4ac47b4652c042b5cabe7",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "startup-branding",
@@ -478,10 +478,10 @@
       "versionName": "0.1",
       "versionCode": "1",
       "size": 33440,
-      "sha256": "0a78bfd3a3df0d26fda0e96a593c6e474b0429d38ef02ac56096df8cdc872dc2",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "bf6c8cef942da2e7b177905b43bb338f3ade4b45f7a236432d16f113a0c2bfbc",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "tatami",
@@ -491,10 +491,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 74344,
-      "sha256": "e12defbadf82d3ef6eaddaab2435722d1c35e3c569617887a63224212099c366",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "46536368b4419c769dee210d4e1cd0126cd5045a6a9f7f2164b3148e3056530e",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "tv-hub",
@@ -504,10 +504,10 @@
       "versionName": "0.1.0",
       "versionCode": "1",
       "size": 1203231,
-      "sha256": "54ec55383185b8b4861190698b19b95f443df055f7e9844f9862b4791b1f8004",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "f48a3e173acfab186e6119ad64e8410a10bbf435cce06f575536a7b620c24e87",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "weather",
@@ -517,10 +517,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 50005,
-      "sha256": "2d1881d1fd0edb4559455f79994c9e5c566cbd5d80887a624303df588b791001",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "61a38e15c0c750749b890ebf4b0303bf0cce2853b28e2504a6e93033d11553db",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "winter-cabin",
@@ -530,10 +530,10 @@
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
-      "sha256": "9485dc44d8f5dc8c8d8a282f4c727a8ed9c39e7dd3f54de027588b19a9e4d681",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "7b2401ca597aaddf456e4e312273c09672c09bf276ef4d171d15404450ed0c6a",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     },
     {
       "id": "world-clock",
@@ -543,10 +543,10 @@
       "versionName": "0.2",
       "versionCode": "2",
       "size": 49880,
-      "sha256": "31aa6b11a797d5dcf7f402167af65f5ac877c927cbc4501f7dbccabb70db2749",
-      "signerSha256": "eea9911cc48c869a14256469878439358547ee0c0c8b0209f143f5d5f27ec8e3",
+      "sha256": "5081741397b5acd1c48c88686a1620c45f62b4c21f5539b5a1e36afd85527316",
+      "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T07:30:04Z"
+      "releasedAt": "2027-01-01T15:46:23Z"
     }
   ]
 }

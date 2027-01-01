@@ -12,19 +12,6 @@ import java.time.LocalDate
 
 private fun resourceBytes(path: String): ByteArray? = BundledProfileSource::class.java.getResourceAsStream(path)?.use { it.readBytes() }
 
-// Profiles shipped inside the APK (D28), converted at build time from the pinned upstream
-// examples. resolve(): an exact profile by model or device (with brand, SDK range and
-// fingerprint prefix when the profile sets them; the highest score, then the longest fingerprint
-// prefix), else the brand sure set (D26), else None with the generic stock launcher allowlist.
-//
-// Test build: a candidate list (Profile.isCandidate, only in a build with -Pcyt.candidates=true) is
-// the exact profile only when no tested list matches and the person chose to try it on this phone
-// (`consent`); otherwise the TV resolves as it would without it, to the brand sure set or None.
-//
-// Issue #114: with the Home a snapshot read (`home`), a winning list that does not fit it (HomeFit:
-// an Android TV list on a TV showing Google TV's home screen) is refused, tested or candidate, and the
-// TV resolves as one no list knows. No other list takes its place: the next one down is a looser
-// match (for that TV, tcl-g05-google-tv by the model name alone), so it would be a guess.
 class BundledProfileSource(private val bundle: ProfileBundle = bundled, private val consent: CandidateConsent? = null) : HomeAwareProfileSource {
     override suspend fun all(): List<Profile> = bundle.profiles
 
@@ -37,8 +24,6 @@ class BundledProfileSource(private val bundle: ProfileBundle = bundled, private 
 
     fun sureSets(): List<SureSet> = bundle.sureSets
 
-    // The candidate list this TV would get, or null: a tested list matches, or none of either does, or
-    // the candidate does not fit the TV's Home (HomeFit).
     fun candidateFor(facts: DeviceFacts, home: HomeResolution? = null, packages: Map<PackageName, PackageState>? = null): Profile? =
         if (best(facts, candidates = false) != null) null else best(facts, candidates = true)?.takeIf { HomeFit.fits(it, home, packages) }
 
@@ -61,12 +46,8 @@ class BundledProfileSource(private val bundle: ProfileBundle = bundled, private 
             ProfileBundleJson.decode(bytes.decodeToString())
         }
 
-        // RF-PROFILES-63 ruling 1: of two profiles with the same score, the one whose fingerprint
-        // prefix is longer names the firmware more exactly and wins (none counts as 0); only a pair
-        // that is still level falls back to the id, and ProfilesTest pins every such pair.
         fun specificity(p: Profile): Int = p.match.fingerprintPrefix?.length ?: 0
 
-        // 3 for model and device, 2 for the model, 1 for the device; null when it does not match.
         fun score(p: Profile, f: DeviceFacts): Int? {
             val m = p.match
             val model = m.models.any { it.equals(f.model, ignoreCase = true) }
@@ -85,13 +66,8 @@ class BundledProfileSource(private val bundle: ProfileBundle = bundled, private 
     }
 }
 
-// Test build: whether the person chose to try a candidate list (by its profile id) on this phone.
-// The app keeps the answer (CandidateChoices); the resolver, the engine's live check, Manage and the
-// TV report all ask the same source, so they agree on the list.
 fun interface CandidateConsent { suspend fun tries(profileId: String): Boolean }
 
-// Friendly names and one-line descriptions (English) for packages in the profiles and the dock
-// table, from facts.tsv: package, name, description, category.
 class BundledFactsTable(private val facts: Map<PackageName, PackageFacts> = bundled) : FactsTable {
     override fun lookup(pkg: PackageName): PackageFacts? = facts[pkg]
 
@@ -118,15 +94,6 @@ class BundledFactsTable(private val facts: Map<PackageName, PackageFacts> = bund
     }
 }
 
-// The three upstream themes, copied from the pinned submodule into the :core:spec resources at
-// build time, then the app's own looks (0.4.0), kept in this module's resources under looks/. Each
-// look's config.json sets every layout and motion key outright, so a new look never keeps one from
-// the last. A wallpaper is a bundled asset: BlobRef.path is "bundled:" plus the resource path, and
-// bytes(blob) reads it back. Dated looks are in the list after their last day too (a saved choice
-// still names them); the flows offer only what Looks.offered allows.
-// The pictures (PictureSource) are Aurora's, from the submodule, Glass and Ruska (shown as Navy and
-// Autumn lake, the ids stay "glass" and "ruska"), from later upstream releases (MIT), kept in this
-// module's resources under pictures/, and (look2) the pictures of the app's own looks.
 class BundledThemeSource : ThemeSource, PictureSource {
     override fun bundled(): List<Theme> = themes
 
@@ -153,8 +120,22 @@ class BundledThemeSource : ThemeSource, PictureSource {
             Entry("mist", "Mist", "Soft out of focus light in indigo, teal and peach.", LOOKS),
         )
 
+        private fun prettyName(id: String): String =
+            id.split('-', '_').filter { it.isNotEmpty() }
+                .joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+
+        private val upstreamIds: List<String> by lazy {
+            resourceBytes("$THEMES/index.txt")
+                ?.decodeToString()
+                ?.lineSequence()
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                ?.toList()
+                .orEmpty()
+        }
+
         val themes: List<Theme> by lazy {
-            catalogue.map { e ->
+            val builtIn = catalogue.map { e ->
                 val id = e.id
                 val config = resourceBytes("${e.dir}/$id/config.json") ?: error("theme $id missing from the :core:spec resources")
                 val doc = when (val r = LauncherConfigCodec.decode(config)) {
@@ -165,11 +146,20 @@ class BundledThemeSource : ThemeSource, PictureSource {
                 val wallpaper = resourceBytes(wallpaperPath)?.let { BlobRef(sha256(it), it.size.toLong(), PREFIX + wallpaperPath.removePrefix("/")) }
                 Theme(id, e.name, e.description, doc, wallpaper)
             }
+            val knownIds = builtIn.map { it.id }.toSet()
+            val extra = upstreamIds.filter { it !in knownIds }.mapNotNull { id ->
+                val config = resourceBytes("$THEMES/$id/config.json") ?: return@mapNotNull null
+                val doc = when (val r = LauncherConfigCodec.decode(config)) {
+                    is DecodeResult.Ok -> r.doc
+                    is DecodeResult.Rejected -> return@mapNotNull null
+                }
+                val wallpaperPath = "$THEMES/$id/wallpaper.jpg"
+                val wallpaper = resourceBytes(wallpaperPath)?.let { BlobRef(sha256(it), it.size.toLong(), PREFIX + wallpaperPath.removePrefix("/")) }
+                Theme(id, prettyName(id), "Synced from Gathin23/cleanyourtv.", doc, wallpaper)
+            }
+            builtIn + extra
         }
 
-        // look2 (spec 6.2): every picture of today's looks, each with its background colour; no new
-        // image bytes. The 0.4.0 ids stay (aurora, glass shown as Navy, ruska shown as Autumn lake).
-        // Diwali is a dated picture with its festival keys, offered up to its last day.
         private class GalleryEntry(val id: String, val name: String, val path: String, val background: Int, val until: LocalDate? = null,
             val festival: String? = null, val accent: String? = null, val sky: Int = 0)
 
@@ -178,8 +168,8 @@ class BundledThemeSource : ThemeSource, PictureSource {
                 festival = "diwali", accent = "#FFB23C"),
             GalleryEntry("aurora", "Aurora", "$THEMES/aurora/wallpaper.jpg", 0xFF070A14.toInt()),
             GalleryEntry("mist", "Mist", "$LOOKS/mist/wallpaper.jpg", 0xFF0E1022.toInt()),
-            GalleryEntry("glass", "Navy", "$PICTURES/glass.jpg", 0xFF090C14.toInt()),      // the launcher's Glass picture, named for what it shows
-            GalleryEntry("ruska", "Autumn lake", "$PICTURES/ruska.jpg", 0xFF07080D.toInt()),   // the launcher's Ruska, named for what it shows
+            GalleryEntry("glass", "Navy", "$PICTURES/glass.jpg", 0xFF090C14.toInt()),
+            GalleryEntry("ruska", "Autumn lake", "$PICTURES/ruska.jpg", 0xFF07080D.toInt()),
             GalleryEntry("curtains", "Curtains", "$LOOKS/cinema/wallpaper.jpg", 0xFF07060A.toInt()),
             GalleryEntry("mountains", "Mountains", "$LOOKS/horizon/wallpaper.jpg", 0xFF000000.toInt(), sky = 55),
             GalleryEntry("lamp", "Lamp light", "$LOOKS/library/wallpaper.jpg", 0xFF141210.toInt()),
@@ -188,14 +178,20 @@ class BundledThemeSource : ThemeSource, PictureSource {
         )
 
         val gallery: List<Picture> by lazy {
-            galleryEntries.map { e ->
+            val builtIn = galleryEntries.map { e ->
                 val b = resourceBytes(e.path) ?: error("picture ${e.id} missing from the :core:spec resources")
                 Picture(e.id, e.name, BlobRef(sha256(b), b.size.toLong(), PREFIX + e.path.removePrefix("/")), e.background, e.until,
                     e.festival, e.accent, e.sky)
             }
+            val knownIds = builtIn.map { it.id }.toSet()
+            val extra = upstreamIds.filter { it !in knownIds }.mapNotNull { id ->
+                val path = "$THEMES/$id/wallpaper.jpg"
+                val b = resourceBytes(path) ?: return@mapNotNull null
+                Picture(id, prettyName(id), BlobRef(sha256(b), b.size.toLong(), PREFIX + path.removePrefix("/")), 0xFF000000.toInt())
+            }
+            builtIn + extra
         }
 
-        // Bytes of a bundled theme asset, or null when the ref is not one of ours.
         fun bytes(blob: BlobRef): ByteArray? {
             if (!blob.path.startsWith(PREFIX)) return null
             val b = resourceBytes("/" + blob.path.removePrefix(PREFIX)) ?: return null

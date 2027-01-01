@@ -229,8 +229,9 @@ internal class LookDrafts(
 
     fun legacyPicture(draft: LookDraft, id: String?): String = id ?: LegacyLooks.of(draft.legacyThemeId).picture
 
-    // Builds the LauncherConfigDoc by starting with the selected synced theme's full config.json
-    // (when one exists) and overlaying dock, cards, wallpaper, and explicit More-options overrides.
+    // Starts with the complete valid baseDoc (so no required key is ever lost), then overlays
+    // the selected synced theme's visual config.json keys while preserving functional keys,
+    // skipping unsupported multi-wallpaper rotation keys, and honoring explicit user overrides.
     private fun buildDoc(
         p: LookParts,
         pic: LookPictureInfo,
@@ -254,11 +255,14 @@ internal class LookDrafts(
         val themeJson = Json.parseToJsonElement(encoder.encode(themeDoc).decodeToString()).jsonObject
         val baseJson = Json.parseToJsonElement(encoder.encode(baseDoc).decodeToString()).jsonObject
         val d = p.details
-        val keepFromBase = buildSet {
+        val protectedKeys = buildSet {
             add("dock_apps")
             add("module_cards")
             add("fill_dock")
             add("wallpaper")
+            add("wallpaper_rotation_minutes")
+            add("wallpaper_folder")
+            add("wallpapers")
             if (d.bigName != null) add("dock_title")
             if (d.glow != null || d.spotColour != null) {
                 add("glow")
@@ -278,9 +282,9 @@ internal class LookDrafts(
             if (p.names) add("show_labels")
         }
         val merged = buildJsonObject {
-            for ((k, v) in themeJson) put(k, v)
-            for (k in keepFromBase) {
-                baseJson[k]?.let { put(k, it) }
+            for ((k, v) in baseJson) put(k, v)
+            for ((k, v) in themeJson) {
+                if (k !in protectedKeys) put(k, v)
             }
         }
         when (val r = LauncherConfigCodec.decode(merged.toString().toByteArray(Charsets.UTF_8))) {

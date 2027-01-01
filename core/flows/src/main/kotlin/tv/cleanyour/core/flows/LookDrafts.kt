@@ -2,11 +2,15 @@ package tv.cleanyour.core.flows
 
 import java.time.Instant
 import java.time.ZoneId
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
 import tv.cleanyour.core.model.BlobRef
 import tv.cleanyour.core.model.PackageName
-import tv.cleanyour.core.spec.WidgetsSettings
+import tv.cleanyour.core.spec.DecodeResult
 import tv.cleanyour.core.spec.DockLayers
 import tv.cleanyour.core.spec.GlowChoice
+import tv.cleanyour.core.spec.LauncherConfigCodec
 import tv.cleanyour.core.spec.LauncherConfigDoc
 import tv.cleanyour.core.spec.LookExtras
 import tv.cleanyour.core.spec.LookGates
@@ -18,6 +22,7 @@ import tv.cleanyour.core.spec.PictureSource
 import tv.cleanyour.core.spec.StyleId
 import tv.cleanyour.core.spec.Theme
 import tv.cleanyour.core.spec.ThemeSource
+import tv.cleanyour.core.spec.WidgetsSettings
 import tv.cleanyour.core.store.Clock
 
 // What a draft depends on besides the choice: the dock as the TV shows it (the waiting apps too)
@@ -50,15 +55,6 @@ internal data class LookContext(
 // RFC-LOOK-SETUP-1 (0.4.0) and look2: the Look choice as both the Look sheet (HomeScreenMachine)
 // and Setup's look step (SetupMachine) make it, so the same choice gives the same draft, the same
 // preview and the same bytes wherever it is made. `edit` is the only place a LookDraft changes.
-//
-// look2 rules (spec 6 to 8, the prototype's rowsOf, chooseStyle and autoPick): a style change puts
-// the style's own details back and says which ones changed (Keep mine puts back those that still
-// apply); a picture change puts the picture's dim and sky back; names, movement and apps in a row
-// belong to nobody. "Use {style}'s own settings" puts every detail back, with Movement the TV's
-// default. Undo changes goes back to what was last sent; the earlier look fills the draft. Nothing
-// here sends anything. 0.4.5: the home screen 3.0 switches (LookExtras) belong to nobody, like
-// names: a style change keeps them (the rules take what acts in the new style); "Use {style}'s own
-// settings" puts them back to the launcher's own; Undo changes and the earlier look carry them.
 internal class LookDrafts(
     private val themes: ThemeSource,
     private val pictures: PictureSource,
@@ -96,11 +92,6 @@ internal class LookDrafts(
 
     // Section: a choice to its parts.
 
-    // The parts a saved choice opens with. null: a TV this phone never customised (Classic, no
-    // picture, 4 apps in a row, Setup's Default look). A legacy choice opens from the migration
-    // table (spec 8.2), its picture and apps in a row kept; its Movement counts as unchosen. A dated
-    // picture that has ended gives back the picture before it. `autoPick`: fill an unchosen Movement
-    // for this TV's memory (spec 8.1). A style this TV cannot show is Classic.
     fun partsOf(choice: HomeChoice?, tv: LookTv, autoPick: Boolean = true): LookParts {
         val today = clock.today()
         var chosen = true
@@ -126,7 +117,6 @@ internal class LookDrafts(
         }
         val styled = if (p.style in LookGates.styles(tv.versionCode)) p
             else p.copy(style = StyleId.CLASSIC, details = LookRules.withoutStyleDetails(p.details))
-        // 0.4.5: a TV below home screen 3.0 has none of its switches (they come back with the update).
         val gated = if (LookGates.reads30(tv.versionCode)) styled else styled.copy(extras = LookExtras.DEFAULT)
         return if (autoPick && !chosen) LookRules.autoPick(gated, tv.ramMb) else gated
     }
@@ -156,7 +146,6 @@ internal class LookDrafts(
 
     private class Pending(val id: Long, val restore: (LookParts) -> LookParts)
 
-    // The draft for a saved choice (OpenLook, Setup's look step), and the base Undo changes goes back to.
     fun open(saved: HomeChoice?, ctx: LookContext): LookDraft {
         base = null
         pending = null
@@ -165,8 +154,6 @@ internal class LookDrafts(
         return d
     }
 
-    // The same draft with what it depends on made again (a new photo staged, the apps loaded, a
-    // kept draft reopened after a failed send).
     fun refresh(draft: LookDraft, ctx: LookContext): LookDraft = fill(partsOf(draft), ctx, draft.note)
 
     fun edit(draft: LookDraft, edit: LookEdit, given: LookContext): LookDraft {
@@ -202,7 +189,6 @@ internal class LookDrafts(
             is LookEdit.SetDim -> detail(rows.dim.enabled) { copy(dim = edit.percent.coerceIn(LookRules.DIM)) }
             is LookEdit.SetSky -> detail(rows.sky.enabled) { copy(sky = edit.on) }
             is LookEdit.SetSkyStrength -> detail(rows.skyStrength.enabled) { copy(skyStrength = edit.percent.coerceIn(LookRules.SKY_STRENGTH)) }
-            // The photo tint line's "Turn it off": the glow goes, the style stays.
             LookEdit.TurnGlowOff -> if (p.style == StyleId.SPOTLIGHT) detail(rows.spotColour.enabled) { copy(spotColour = false) }
                 else detail(rows.glow.enabled) { copy(glow = GlowChoice.NONE) }
             LookEdit.ResetDetails -> if (rows.resettable == 0) p else {
@@ -238,24 +224,78 @@ internal class LookDrafts(
         return fill(next, ctx, note)
     }
 
-    // 0.4.0, removed after look2 merges: a look tap of the 0.4.0 looks list (SelectLook, SetTheme),
-    // the draft that look migrates to (its style, picture, apps in a row, movement and details).
     fun selectLegacy(draft: LookDraft, themeId: String, ctx: LookContext): LookDraft =
         if (themeId == draft.legacyThemeId) draft else fill(partsOf(HomeChoice(emptyList(), themeId), ctx.tv).copy(names = draft.names), ctx, null)
 
-    // 0.4.0, removed after look2 merges: the picture of a 0.4.0 SelectPicture (null: the look's own).
     fun legacyPicture(draft: LookDraft, id: String?): String = id ?: LegacyLooks.of(draft.legacyThemeId).picture
+
+    // Builds the LauncherConfigDoc by starting with the selected synced theme's full config.json
+    // (when one exists) and overlaying dock, cards, wallpaper, and explicit More-options overrides.
+    private fun buildDoc(
+        p: LookParts,
+        pic: LookPictureInfo,
+        dock: List<PackageName>,
+        cards: Boolean,
+        tv: LookTv,
+        fillDock: Boolean,
+    ): Pair<LauncherConfigDoc, BlobRef?> {
+        val (baseDoc, baseWall) = Look.docOf(p, pic, dock, cards, tv, fillDock = fillDock)
+        val upstream = theme(pic.id) ?: return baseDoc to baseWall
+        val merged = mergeThemeDoc(upstream.doc, baseDoc, p)
+            ?: return baseDoc to (baseWall ?: upstream.wallpaper)
+        return merged to (baseWall ?: upstream.wallpaper)
+    }
+
+    private fun mergeThemeDoc(
+        themeDoc: LauncherConfigDoc,
+        baseDoc: LauncherConfigDoc,
+        p: LookParts,
+    ): LauncherConfigDoc? = runCatching {
+        val themeJson = Json.parseToJsonElement(encoder.encode(themeDoc).decodeToString()).jsonObject
+        val baseJson = Json.parseToJsonElement(encoder.encode(baseDoc).decodeToString()).jsonObject
+        val d = p.details
+        val keepFromBase = buildSet {
+            add("dock_apps")
+            add("module_cards")
+            add("fill_dock")
+            add("wallpaper")
+            if (d.bigName != null) add("dock_title")
+            if (d.glow != null || d.spotColour != null) {
+                add("glow")
+                add("app_color_tint")
+                add("halo")
+            }
+            if (d.ring != null) add("focus_ring")
+            if (d.band != null || d.seeThrough != null) {
+                add("dock_style")
+                add("dock_opacity")
+                add("dock_alpha")
+            }
+            if (d.buttons != null) add("top_bar")
+            if (d.greenWifi != null) add("wifi_color")
+            if (d.dim != null) add("wallpaper_dim")
+            if (d.sky != null || d.skyStrength != null) add("sky_intensity")
+            if (p.names) add("show_labels")
+        }
+        val merged = buildJsonObject {
+            for ((k, v) in themeJson) put(k, v)
+            for (k in keepFromBase) {
+                baseJson[k]?.let { put(k, it) }
+            }
+        }
+        when (val r = LauncherConfigCodec.decode(merged.toString().toByteArray(Charsets.UTF_8))) {
+            is DecodeResult.Ok -> r.doc
+            is DecodeResult.Rejected -> null
+        }
+    }.getOrNull()
 
     // The doc and the wallpaper sending the draft pushes, with the saved dock.
     fun docOf(draft: LookDraft, dock: List<PackageName>, cards: Boolean, ctx: LookContext): Pair<LauncherConfigDoc, BlobRef?> {
         val p = partsOf(draft)
         val pic = pictureOf(p.picture, ctx)
-        return Look.docOf(p.copy(picture = pic.id), pic, dock, cards, ctx.tv, fillDock = !ctx.dockChosen)
+        return buildDoc(p.copy(picture = pic.id), pic, dock, cards, ctx.tv, fillDock = !ctx.dockChosen)
     }
 
-    // A style change (the prototype's chooseStyle): the new style's own details; the note names the
-    // rows the person had changed, `own` the ones the new style has its own of (and Keep mine puts
-    // back those that still apply in it), `dropped` the ones it has no choice for.
     private class StyleNote(val style: StyleId, val own: List<DetailWord>, val dropped: List<DetailWord>)
 
     private fun chooseStyle(p: LookParts, rows: LookRows, style: StyleId, ctx: LookContext,
@@ -302,8 +342,6 @@ internal class LookDrafts(
         }
     }
 
-    // The earlier look as a draft: its photo comes back as EARLIER_ID unless it is still the kept
-    // photo. Its Movement was chosen, so nothing is auto picked.
     private fun earlierParts(e: EarlierLook.Saved, ctx: LookContext): LookParts {
         val p = partsOf(e.choice, ctx.tv, autoPick = false).copy(movementPicked = false)
         if (p.picture != LookPicture.MINE_ID) return p
@@ -320,8 +358,6 @@ internal class LookDrafts(
         else -> galleryPicture(id)?.let { Looks.offered(it, clock.today()) } == true
     }
 
-    // Every derived field of the draft, from its parts: the rows, the bytes, the preview and the
-    // five style cards (each with its style's own details, this TV, this picture), the way back.
     private fun fill(given: LookParts, ctx: LookContext, note: LookNote?): LookDraft {
         val pic = pictureOf(given.picture, ctx)
         val p = given.copy(picture = pic.id)
@@ -329,7 +365,7 @@ internal class LookDrafts(
         val styles = LookGates.styles(tv.versionCode)
         val rows = LookRules.rows(p, pic, ctx.dock.size, tv)
         val dock = ctx.dock
-        val (doc, wallpaper) = Look.docOf(p, pic, dock, ctx.cards, tv, fillDock = !ctx.dockChosen)
+        val (doc, wallpaper) = buildDoc(p, pic, dock, ctx.cards, tv, fillDock = !ctx.dockChosen)
         val bytes = encoder.encode(doc)
         val cards = StyleId.entries.map { s ->
             val card = p.copy(style = s, details = LookRules.withoutStyleDetails(p.details))
@@ -365,7 +401,6 @@ internal class LookDrafts(
         )
     }
 
-    // The preview from the bytes the push would send (cards as they are do not change the picture).
     private fun previewOf(bytes: ByteArray?, wallpaper: BlobRef?, ctx: LookContext): LookPreview? = bytes?.let {
         runCatching {
             val now = Instant.ofEpochMilli(clock.nowMs()).atZone(ZoneId.systemDefault())
@@ -374,11 +409,6 @@ internal class LookDrafts(
         }.getOrNull()
     }
 
-    // Section: the draft to a saved choice, and a saved choice to its bytes.
-
-    // The choice a send saves, in the new form, with `columns` always: `picture` is what the TV
-    // shows after it (a photo made in the sheet or the earlier photo is "mine" once kept), `dim`
-    // its photo's dim. A dated picture keeps the picture before it (previousPicture).
     fun choiceOf(draft: LookDraft, saved: HomeChoice?, dock: List<PackageName>, cards: Boolean?, picture: String, dim: Int?,
         dockChosen: Boolean = true): HomeChoice =
         HomeChoice(dock, themeId = null, cards = cards, picture = picture, dim = dim, columns = draft.columns,
@@ -396,9 +426,6 @@ internal class LookDrafts(
         }
     }
 
-    // A saved choice's doc and wallpaper, as every push of it sends them (Restore mine, a dock
-    // change, the cards push): a legacy choice through the frozen 0.4.0 path, byte for byte; one in
-    // the new form through its rows on this TV. `mine`: the photo kept for this TV.
     fun docOf(choice: HomeChoice, dock: List<PackageName>, cards: Boolean, mine: BlobRef?, tv: LookTv): Pair<LauncherConfigDoc, BlobRef?> {
         if (!choice.isNew) {
             val theme = theme(choice.lookOn(clock.today()))
@@ -408,24 +435,21 @@ internal class LookDrafts(
         val ctx = LookContext(mine = mine?.let { OwnPicture.mine(it, choice.dim) }, tv = tv)
         val p = partsOf(choice, tv)
         val pic = pictureOf(p.picture, ctx)
-        return Look.docOf(p.copy(picture = pic.id), pic, dock, cards, tv, fillDock = !choice.dockChosen)
+        return buildDoc(p.copy(picture = pic.id), pic, dock, cards, tv, fillDock = !choice.dockChosen)
     }
 
-    // A saved choice's preview (the Home page's Look row) from the bytes it sends.
     fun previewOf(choice: HomeChoice, dock: List<AppChoice>, others: List<AppChoice>, cards: Boolean, mine: BlobRef?, tv: LookTv,
         widgets: WidgetsSettings? = null): LookPreview? =
         runCatching { docOf(choice, dock.map { it.pkg }, cards, mine, tv) }.getOrNull()?.let { (doc, wallpaper) ->
             previewOf(runCatching { encoder.encode(doc) }.getOrNull(), wallpaper, LookContext(dock, others, tv = tv, widgets = widgets))
         }
 
-    // A saved choice's style and picture as the Home page's Look row names them.
     fun styleOf(choice: HomeChoice?, tv: LookTv): StyleId? = choice?.let { partsOf(it, tv, autoPick = false).style }
     fun pictureIdOf(choice: HomeChoice?, tv: LookTv): String? = choice?.let { partsOf(it, tv, autoPick = false).picture }
 
     companion object {
         val OFFERED = DockLayers.MIN_OFFERED_COLUMNS..DockLayers.MAX_OFFERED_COLUMNS
 
-        // Every 3.0 switch on, for offeredExtras.
         private val ALL_ON = LookExtras(oneRow = true, bandAll = true, noBand = true, hideGreeting = true, dateBelow = true, brightDate = true,
             wifiWarnings = true, tiles = tv.cleanyour.core.spec.TilesChoice.ICONS, highlight = tv.cleanyour.core.spec.HighlightChoice.RIM)
 

@@ -1,0 +1,337 @@
+{
+  "upstreamCommit": "bd19f08",
+  "count": 60,
+  "settings": [
+    {
+      "key": "accent_color",
+      "type": "string",
+      "default": "#FFB23C"
+    },
+    {
+      "key": "advanced_effects",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "ambient_glow",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "animations",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "app_glow",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "app_library",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "back_opens_clock",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "background_color",
+      "type": "string",
+      "default": "#000000"
+    },
+    {
+      "key": "cinematic_art",
+      "type": "int",
+      "default": 40
+    },
+    {
+      "key": "cinematic_home",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "cinematic_scrim",
+      "type": "int",
+      "default": 70
+    },
+    {
+      "key": "clock_glow",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "clock_wallpaper",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "clock_wallpaper_dim",
+      "type": "int",
+      "default": 25
+    },
+    {
+      "key": "columns",
+      "type": "int",
+      "default": 5
+    },
+    {
+      "key": "dock_apps",
+      "type": "list",
+      "default": [
+        "com.google.android.youtube.tv",
+        "com.netflix.ninja",
+        "com.amazon.amazonvideo.livingroom",
+        "com.apple.atve.androidtv.appletv"
+      ]
+    },
+    {
+      "key": "dock_band",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "dock_band_all",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dock_even_padding",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dock_glass",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dock_opacity",
+      "type": "int",
+      "default": 50
+    },
+    {
+      "key": "dock_row",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "dock_title",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "fade_rows",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "festival",
+      "type": "string",
+      "default": "diwali"
+    },
+    {
+      "key": "festival_until",
+      "type": "string",
+      "default": "2027-01-07"
+    },
+    {
+      "key": "fill_dock",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "focus_overshoot",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "glass_style",
+      "type": "string",
+      "default": "rim"
+    },
+    {
+      "key": "glow_style",
+      "type": "string",
+      "default": "horizon"
+    },
+    {
+      "key": "header_white",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "hidden_apps",
+      "type": "list",
+      "default": [
+        "com.mediatek.wwtv.tvcenter",
+        "com.mitv.gallery"
+      ]
+    },
+    {
+      "key": "home_idle_clock_minutes",
+      "type": "int",
+      "default": 3
+    },
+    {
+      "key": "icon_only_buttons",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "icon_only_inputs",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "library_button",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "library_ok_opens",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "name",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "place",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "race_calendar",
+      "type": "list"
+    },
+    {
+      "key": "reduced_motion",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "round",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "key": "rows_below_dock",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "key": "seasonal_skin",
+      "type": "string",
+      "default": "christmas"
+    },
+    {
+      "key": "sessions",
+      "type": "list"
+    },
+    {
+      "key": "show_greeting",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "show_library_pill",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "show_network_pill",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "single_row",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "sky_intensity",
+      "type": "int",
+      "default": 40
+    },
+    {
+      "key": "start",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "tile_menu",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "wallpaper",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "wallpaper_captions",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "wallpaper_dim",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "key": "wallpaper_moods",
+      "type": "string",
+      "default": {
+        "morning": [
+          "01-meadow-day.png",
+          "04-plains.png",
+          "05-desert.png",
+          "06-snowy-forest.png",
+          "07-jungle.png",
+          "08-ocean.png",
+          "09-blossom-grove.png"
+        ],
+        "evening": [
+          "01-meadow-day.png",
+          "02-meadow-dusk.png",
+          "04-plains.png",
+          "05-desert.png",
+          "06-snowy-forest.png",
+          "07-jungle.png",
+          "08-ocean.png",
+          "09-blossom-grove.png"
+        ],
+        "night": [
+          "03-meadow-night.png",
+          "10-cave.png",
+          "11-lava-cavern.png"
+        ]
+      }
+    },
+    {
+      "key": "wallpaper_order",
+      "type": "string",
+      "default": "shuffle"
+    },
+    {
+      "key": "wallpaper_rotation_minutes",
+      "type": "int",
+      "default": 15
+    },
+    {
+      "key": "wallpaper_true_color",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "wifi_status_color",
+      "type": "bool",
+      "default": true
+    }
+  ]
+}

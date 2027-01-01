@@ -33,9 +33,9 @@ object PinnedLauncher {
     const val VERSION_CODE = 17L
     const val VERSION_NAME = "3.8"
     const val SIZE = 643057L
-    const val SHA256 = "ebd260d86b9e4ca37670ec4d7c79ebdf68cf0a68239c5ae80b5cbe9495a23b44"
+    const val SHA256 = "052f18fc9b73a8a03ba5ff00b15c39b0d50d98aa1e19a17f7358686425b5faaf"
     // SHA-256 of the signing certificate (DER), "O=cleanyourtv, CN=Clean Your TV launcher", v2 and v3.
-    const val SIGNER_SHA256 = "c24aa28ffa7e194f9c73196a9310d1c39265538a486f772204c7fe222ef2ba2c"
+    const val SIGNER_SHA256 = "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc"
 }
 
 // The TV curtain bundled in the phone app (RFC-CURTAIN-1): module :tv:curtain of this repo, built

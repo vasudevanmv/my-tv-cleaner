@@ -331,14 +331,29 @@ jobs:
           EOF
 
           if ls dist-addons/*.apk >/dev/null 2>&1; then
-            if gh release view "$ADDONS_TAG" >/dev/null 2>&1; then
-              gh release upload "$ADDONS_TAG" dist-addons/*.apk dist-addons/addons-index.json --clobber
-            else
-              gh release create "$ADDONS_TAG" dist-addons/*.apk dist-addons/addons-index.json \
+            if ! gh release view "$ADDONS_TAG" >/dev/null 2>&1; then
+              gh release create "$ADDONS_TAG" \
                 --target "$GITHUB_SHA" \
                 --title "CleanYourTV Add-ons (${ADDONS_TAG})" \
                 --notes "Auto-built add-on APKs synced from Gathin23/cleanyourtv @ ${UPSTREAM_SHORT_SHA}."
             fi
+
+            for asset in dist-addons/*.apk dist-addons/addons-index.json; do
+              [ -f "$asset" ] || continue
+              ok=false
+              for attempt in 1 2 3; do
+                if gh release upload "$ADDONS_TAG" "$asset" --clobber; then
+                  ok=true
+                  break
+                fi
+                echo "::warning::Upload failed for $asset (attempt $attempt/3), retrying in 5s..."
+                sleep 5
+              done
+              if [ "$ok" != true ]; then
+                echo "::error::Failed to upload $asset after 3 attempts"
+                exit 1
+              fi
+            done
           else
             echo "::warning::No add-on APKs were built; skipping GitHub Release upload."
           fi

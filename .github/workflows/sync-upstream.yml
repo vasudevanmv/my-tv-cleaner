@@ -10,17 +10,9 @@ on:
         type: boolean
         default: true
       sync_themes:
-        description: "Sync & index latest themes from Gathin23/cleanyourtv/themes"
+        description: "Sync & index latest themes and settings from Gathin23/cleanyourtv"
         type: boolean
         default: true
-      build_addons:
-        description: "Build, sign, and publish add-ons (plugins) to GitHub Release 'addons-latest'"
-        type: boolean
-        default: false
-      addons_filter:
-        description: "Comma-separated add-on folder names to build (empty = all)"
-        type: string
-        default: ""
       publish_release:
         description: "Publish signed app-full-release.apk to GitHub Releases"
         type: boolean
@@ -36,7 +28,7 @@ concurrency:
 jobs:
   sync-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - name: Checkout my-v1 with submodules
         uses: actions/checkout@v4
@@ -126,7 +118,7 @@ jobs:
               -storepass "$KS_PASS" -alias launcher -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=My TV Cleaner Launcher, O=my-tv-cleaner"
             SIGN_ARGS+=(--ks "$WORK/launcher.ks" --ks-pass "pass:$KS_PASS")
-            echo "NOTE: Signed launcher with temporary key. Add LAUNCHER_KEYSTORE_B64 + LAUNCHER_KEYSTORE_PASS secrets for seamless in-place launcher updates."
+            echo "NOTE: Signed launcher with temporary key."
           fi
 
           "$BT/zipalign" -f -p 4 "$UNSIGNED" "$WORK/aligned.apk"
@@ -151,7 +143,6 @@ jobs:
           p = pathlib.Path("core/trust/src/main/kotlin/tv/cleanyour/core/trust/Pins.kt")
           txt = p.read_text(encoding="utf-8")
 
-          # Decouple PinnedCurtain.SIGNER_SHA256 so curtain pin never breaks when launcher signer changes.
           old_signer_m = re.search(r'object PinnedLauncher\s*\{[\s\S]*?const val SIGNER_SHA256 = "([0-9a-f]+)"', txt)
           old_signer = old_signer_m.group(1) if old_signer_m else "576418154bec6505bfc709ccaa6ae85b6e09d98eb89f4a25147ca1b4b0505132"
           txt = txt.replace(
@@ -182,14 +173,14 @@ jobs:
           print("Updated Pins.kt cleanly.")
           EOF
 
-      - name: Sync and index latest themes from Gathin23/cleanyourtv
+      - name: Sync and index latest themes and settings from Gathin23/cleanyourtv
         if: ${{ github.event_name == 'schedule' || inputs.sync_themes }}
         env:
           UPSTREAM_SHORT_SHA: ${{ steps.upstream.outputs.short_sha }}
         run: |
           set -euo pipefail
           python3 - << 'EOF'
-          import json, os, pathlib, shutil
+          import json, os, pathlib, re, shutil
 
           src_root = pathlib.Path("third_party/cleanyourtv/themes")
           dst_root = pathlib.Path("android/platform/src/main/assets/bundled/themes")
@@ -198,6 +189,8 @@ jobs:
           dst_root.mkdir(parents=True, exist_ok=True)
 
           themes = []
+          settings_map = {}
+
           for entry in sorted(src_root.iterdir()):
               if not entry.is_dir():
                   continue
@@ -219,6 +212,15 @@ jobs:
                   "hasWallpaperCollection": (target / "wallpapers").is_dir(),
                   "hasScreenshot": (target / "screenshot.jpg").is_file(),
               })
+              try:
+                  data = json.loads(cfg_path.read_text(encoding="utf-8"))
+                  if isinstance(data, dict):
+                      for k, v in data.items():
+                          if k not in settings_map:
+                              t = "bool" if isinstance(v, bool) else "int" if isinstance(v, int) else "float" if isinstance(v, float) else "list" if isinstance(v, list) else "string"
+                              settings_map[k] = {"key": k, "type": t, "default": v}
+              except Exception:
+                  pass
 
           index = {
               "upstreamCommit": os.environ["UPSTREAM_SHORT_SHA"],
@@ -227,140 +229,50 @@ jobs:
           }
           (dst_root / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
           print(f"Synced {len(themes)} themes to {dst_root}")
-          EOF
 
-      - name: Build, sign, index, and publish add-ons (plugins) to GitHub Release
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_addons }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ADDONS_TAG: addons-latest
-          ADDONS_FILTER: ${{ inputs.addons_filter }}
-          UPSTREAM_SHORT_SHA: ${{ steps.upstream.outputs.short_sha }}
-          LAUNCHER_KEYSTORE_B64: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
-          LAUNCHER_KEYSTORE_PASS: ${{ secrets.LAUNCHER_KEYSTORE_PASS }}
-          LAUNCHER_KEY_ALIAS: ${{ secrets.LAUNCHER_KEY_ALIAS }}
-          LAUNCHER_KEY_PASS: ${{ secrets.LAUNCHER_KEY_PASS }}
-        run: |
-          set -euo pipefail
-          mkdir -p dist-addons android/platform/src/main/assets/bundled
-          BT=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -1)
-          WORK=$(mktemp -d)
-          trap 'rm -rf "$WORK"' EXIT
+          # Scan launcher Config.java / Kotlin sources for all supported config.json keys
+          launcher_src = pathlib.Path("third_party/cleanyourtv/launcher")
+          patterns = [
+              (re.compile(r'optBoolean\(\s*"([a-z0-9_]+)"\s*,\s*(true|false)'), "bool"),
+              (re.compile(r'optInt\(\s*"([a-z0-9_]+)"\s*,\s*(-?[0-9]+)'), "int"),
+              (re.compile(r'optDouble\(\s*"([a-z0-9_]+)"\s*,\s*(-?[0-9.]+)'), "float"),
+              (re.compile(r'optString\(\s*"([a-z0-9_]+)"\s*,\s*"([^"]*)"'), "string"),
+              (re.compile(r'optJSONArray\(\s*"([a-z0-9_]+)"'), "list"),
+              (re.compile(r'\b(?:has|getBoolean|getInt|getString|getDouble|getJSONArray)\(\s*"([a-z0-9_]+)"'), None),
+          ]
+          for src_file in list(launcher_src.rglob("*.java")) + list(launcher_src.rglob("*.kt")):
+              txt = src_file.read_text(encoding="utf-8", errors="ignore")
+              if "Config" not in src_file.name and "optBoolean" not in txt and "optString" not in txt:
+                  continue
+              for pat, kind in patterns:
+                  for m in pat.finditer(txt):
+                      key = m.group(1)
+                      if key in settings_map:
+                          continue
+                      entry = {"key": key, "type": kind or "string"}
+                      if m.lastindex and m.lastindex >= 2:
+                          raw = m.group(2)
+                          if kind == "bool":
+                              entry["default"] = (raw == "true")
+                          elif kind == "int":
+                              entry["default"] = int(raw)
+                          elif kind == "float":
+                              entry["default"] = float(raw)
+                          elif kind == "string":
+                              entry["default"] = raw
+                      settings_map[key] = entry
 
-          SIGN_ARGS=()
-          if [ -n "${LAUNCHER_KEYSTORE_B64:-}" ] && [ -n "${LAUNCHER_KEYSTORE_PASS:-}" ]; then
-            printf '%s' "$LAUNCHER_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$WORK/addon.ks"
-            SIGN_ARGS+=(--ks "$WORK/addon.ks" --ks-pass "env:LAUNCHER_KEYSTORE_PASS")
-            if [ -n "${LAUNCHER_KEY_ALIAS:-}" ]; then
-              SIGN_ARGS+=(--ks-key-alias "$LAUNCHER_KEY_ALIAS")
-            fi
-            if [ -n "${LAUNCHER_KEY_PASS:-}" ]; then
-              SIGN_ARGS+=(--key-pass "env:LAUNCHER_KEY_PASS")
-            fi
-          else
-            KS_PASS="my-tv-cleaner-temp-pass"
-            keytool -genkeypair -v -keystore "$WORK/addon.ks" -storetype PKCS12 \
-              -storepass "$KS_PASS" -alias launcher -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=My TV Cleaner Addons, O=my-tv-cleaner"
-            SIGN_ARGS+=(--ks "$WORK/addon.ks" --ks-pass "pass:$KS_PASS")
-          fi
-
-          SELECTED="${ADDONS_FILTER//,/ }"
-          BUILT_JSON="$WORK/addons_built.jsonl"
-          RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          : > "$BUILT_JSON"
-
-          for dir in third_party/cleanyourtv/addons/*; do
-            [ -d "$dir" ] || continue
-            name=$(basename "$dir")
-            if [ -n "$SELECTED" ]; then
-              match=false
-              for want in $SELECTED; do
-                if [ "$name" = "$want" ]; then match=true; break; fi
-              done
-              [ "$match" = true ] || continue
-            fi
-            if [ ! -f "$dir/gradlew" ] && [ ! -f "$dir/build.gradle" ] && [ ! -f "$dir/build.gradle.kts" ]; then
-              continue
-            fi
-
-            echo "=== Building add-on: $name ==="
-            TMP_ADDON="$WORK/addon-$name"
-            cp -R "$dir" "$TMP_ADDON"
-            if [ ! -f "$TMP_ADDON/gradlew" ]; then
-              cp third_party/cleanyourtv/launcher/gradlew "$TMP_ADDON/gradlew"
-              mkdir -p "$TMP_ADDON/gradle/wrapper"
-              cp third_party/cleanyourtv/launcher/gradle/wrapper/gradle-wrapper.jar "$TMP_ADDON/gradle/wrapper/gradle-wrapper.jar"
-            fi
-            echo "sdk.dir=$ANDROID_HOME" > "$TMP_ADDON/local.properties"
-            chmod +x "$TMP_ADDON/gradlew"
-
-            if (cd "$TMP_ADDON" && ./gradlew assembleRelease --no-daemon --no-build-cache --console=plain); then
-              UNSIGNED=$(find "$TMP_ADDON" -path "*/build/outputs/apk/release/*.apk" | head -1 || true)
-              if [ -n "$UNSIGNED" ]; then
-                "$BT/zipalign" -f -p 4 "$UNSIGNED" "$WORK/${name}-aligned.apk"
-                OUT_APK="dist-addons/${name}.apk"
-                "$BT/apksigner" sign "${SIGN_ARGS[@]}" \
-                  --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
-                  --out "$OUT_APK" "$WORK/${name}-aligned.apk"
-                SHA=$(sha256sum "$OUT_APK" | cut -d' ' -f1)
-                SIZE=$(wc -c < "$OUT_APK" | tr -d ' ')
-                SIGNER_SHA=$("$BT/apksigner" verify --print-certs "$OUT_APK" | grep -i "SHA-256 digest:" | head -1 | awk '{print $NF}' | tr -d '[:space:]')
-                BADGING=$("$BT/aapt2" dump badging "$OUT_APK")
-                PKG=$(echo "$BADGING" | head -1 | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
-                VCODE=$(echo "$BADGING" | head -1 | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
-                VNAME=$(echo "$BADGING" | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
-                MINSDK=$(echo "$BADGING" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
-                URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${ADDONS_TAG}/${name}.apk"
-                python3 -c 'import json,sys; print(json.dumps({"id":sys.argv[1],"apk":sys.argv[2],"url":sys.argv[3],"package":sys.argv[4],"versionName":sys.argv[5],"versionCode":sys.argv[6],"size":int(sys.argv[7]),"sha256":sys.argv[8],"signerSha256":sys.argv[9],"minSdk":int(sys.argv[10] or 26),"releasedAt":sys.argv[11]}))' \
-                  "$name" "${name}.apk" "$URL" "$PKG" "$VNAME" "$VCODE" "$SIZE" "$SHA" "$SIGNER_SHA" "$MINSDK" "$RELEASED_AT" >> "$BUILT_JSON"
-              fi
-            else
-              echo "::warning::Skipping add-on $name (build failed)"
-            fi
-          done
-
-          python3 - "$BUILT_JSON" << 'EOF'
-          import json, os, pathlib, sys
-          items = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip()]
-          index = {
+          settings_list = [settings_map[k] for k in sorted(settings_map.keys())]
+          settings_index = {
               "upstreamCommit": os.environ["UPSTREAM_SHORT_SHA"],
-              "count": len(items),
-              "addons": items,
+              "count": len(settings_list),
+              "settings": settings_list,
           }
-          out_txt = json.dumps(index, indent=2) + "\n"
-          pathlib.Path("dist-addons/addons-index.json").write_text(out_txt, encoding="utf-8")
-          pathlib.Path("android/platform/src/main/assets/bundled/addons-index.json").write_text(out_txt, encoding="utf-8")
-          print(f"Indexed {len(items)} add-ons.")
+          settings_out = pathlib.Path("android/platform/src/main/assets/bundled/settings-index.json")
+          settings_out.parent.mkdir(parents=True, exist_ok=True)
+          settings_out.write_text(json.dumps(settings_index, indent=2) + "\n", encoding="utf-8")
+          print(f"Indexed {len(settings_list)} launcher settings to {settings_out}")
           EOF
-
-          if ls dist-addons/*.apk >/dev/null 2>&1; then
-            if ! gh release view "$ADDONS_TAG" >/dev/null 2>&1; then
-              gh release create "$ADDONS_TAG" \
-                --target "$GITHUB_SHA" \
-                --title "CleanYourTV Add-ons (${ADDONS_TAG})" \
-                --notes "Auto-built add-on APKs synced from Gathin23/cleanyourtv @ ${UPSTREAM_SHORT_SHA}."
-            fi
-
-            for asset in dist-addons/*.apk dist-addons/addons-index.json; do
-              [ -f "$asset" ] || continue
-              ok=false
-              for attempt in 1 2 3; do
-                if gh release upload "$ADDONS_TAG" "$asset" --clobber; then
-                  ok=true
-                  break
-                fi
-                echo "::warning::Upload failed for $asset (attempt $attempt/3), retrying in 5s..."
-                sleep 5
-              done
-              if [ "$ok" != true ]; then
-                echo "::error::Failed to upload $asset after 3 attempts"
-                exit 1
-              fi
-            done
-          else
-            echo "::warning::No add-on APKs were built; skipping GitHub Release upload."
-          fi
 
       - name: Verify profiles, trust pins, and build fullDebug APK
         run: |
@@ -451,7 +363,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add third_party/cleanyourtv core/spec/build.gradle.kts core/trust/src/main/kotlin/tv/cleanyour/core/trust/Pins.kt android/platform/src/main/assets/bundled/cleanyourtv-launcher.apk
           [ -d android/platform/src/main/assets/bundled/themes ] && git add android/platform/src/main/assets/bundled/themes
-          [ -f android/platform/src/main/assets/bundled/addons-index.json ] && git add android/platform/src/main/assets/bundled/addons-index.json
+          [ -f android/platform/src/main/assets/bundled/settings-index.json ] && git add android/platform/src/main/assets/bundled/settings-index.json
           if ! git diff --cached --quiet; then
             git commit -m "Sync upstream Gathin23/cleanyourtv @ ${{ steps.upstream.outputs.short_sha }} [skip ci]"
             git push origin HEAD:my-v1
@@ -465,13 +377,4 @@ jobs:
           name: my-tv-cleaner-synced-apk
           path: dist-apks/*.apk
           if-no-files-found: error
-          retention-days: 30
-
-      - name: Upload built add-on APKs (if any)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_addons }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: cleanyourtv-addons
-          path: dist-addons/
-          if-no-files-found: warn
           retention-days: 30

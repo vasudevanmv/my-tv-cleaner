@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -31,9 +32,11 @@ import tv.cleanyour.core.trust.IndexVerdict
 import tv.cleanyour.core.trust.IndexVerifier
 import tv.cleanyour.core.trust.KeysFile
 import tv.cleanyour.core.trust.MinisignIndexVerifier
-import tv.cleanyour.core.trust.VerifiedIndex
 import tv.cleanyour.core.trust.TrustRoots
+import tv.cleanyour.core.trust.VerifiedIndex
 import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.Base64
 
 // The four files of one index generation, exactly as signed.
@@ -111,7 +114,9 @@ class IndexRegistry(
     private val state = MutableStateFlow<IndexState>(IndexState.Empty)
     override val index: StateFlow<IndexState> = state.asStateFlow()
     private val mutex = Mutex()
-    private val extraModules by lazy { parseSyncedAddons(syncedAddons) }
+
+    private val bundledExtras by lazy { parseSyncedAddons(syncedAddons) }
+    private var remoteExtras: List<Module> = emptyList()
 
     private var current: Generation? = null
 
@@ -127,6 +132,7 @@ class IndexRegistry(
 
     override suspend fun refresh(): IndexState = mutex.withLock {
         if (current == null) restoreUnlocked()
+        refreshRemoteAddons()
         val src = sources ?: return@withLock publish(current?.let(::ready) ?: state.value)
         val now = clock.nowMs()
         val fetched = try {
@@ -165,6 +171,8 @@ class IndexRegistry(
     }
 
     private suspend fun restoreUnlocked(): IndexState {
+        loadCachedAddons()
+        if (remoteExtras.isEmpty()) refreshRemoteAddons()
         val stored = loadStored()
         val seeded = seed?.let { check(it, fetchedAtMs = 0L) }
         val best = listOfNotNull(stored, (seeded as? Checked.Ok)?.gen)
@@ -175,20 +183,56 @@ class IndexRegistry(
         return publish(if (bad != null) IndexState.Failed(null, bad.failure, null) else IndexState.Empty)
     }
 
+    private suspend fun loadCachedAddons() {
+        val bytes = runCatching { store.read(ADDONS_CACHE_PATH) { it } }.getOrNull() ?: return
+        val parsed = parseSyncedAddons(bytes)
+        if (parsed.isNotEmpty()) remoteExtras = parsed
+    }
+
+    private suspend fun refreshRemoteAddons() {
+        val bytes = withContext(io) { fetchRemoteAddons(SYNCED_ADDONS_URL) } ?: return
+        val parsed = parseSyncedAddons(bytes)
+        if (parsed.isNotEmpty()) {
+            remoteExtras = parsed
+            runCatching { store.write(ADDONS_CACHE_PATH, bytes) }
+        }
+    }
+
+    private fun fetchRemoteAddons(url: String): ByteArray? = runCatching {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 6_000
+            readTimeout = 8_000
+            instanceFollowRedirects = true
+        }
+        try {
+            if (conn.responseCode in 200..299) conn.inputStream.use { it.readBytes() } else null
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    private fun allExtras(): List<Module> {
+        val out = LinkedHashMap<String, Module>()
+        bundledExtras.forEach { out[it.id] = it }
+        remoteExtras.forEach { out[it.id] = it }
+        return out.values.toList()
+    }
+
     private fun ready(gen: Generation): IndexState.Ready =
         IndexState.Ready(gen.index, stale = clock.nowMs() >= gen.index.expiresAtMs, fetchedAtMs = gen.fetchedAtMs)
 
     private fun mergeExtras(s: IndexState): IndexState {
-        if (extraModules.isEmpty()) return s
+        val extras = allExtras()
+        if (extras.isEmpty()) return s
         return when (s) {
             is IndexState.Ready -> {
                 val known = s.index.modules.map { it.id }.toSet()
-                s.copy(index = s.index.copy(modules = s.index.modules + extraModules.filter { it.id !in known }))
+                s.copy(index = s.index.copy(modules = s.index.modules + extras.filter { it.id !in known }))
             }
             is IndexState.Failed -> {
                 val last = s.last ?: return s
                 val known = last.modules.map { it.id }.toSet()
-                s.copy(last = last.copy(modules = last.modules + extraModules.filter { it.id !in known }))
+                s.copy(last = last.copy(modules = last.modules + extras.filter { it.id !in known }))
             }
             IndexState.Empty -> s
         }
@@ -251,6 +295,8 @@ class IndexRegistry(
 
     companion object {
         const val CACHE_PATH = "registry/index-cache.json"
+        const val ADDONS_CACHE_PATH = "registry/addons-index-cache.json"
+        const val SYNCED_ADDONS_URL = "https://raw.githubusercontent.com/vasudevanmv/my-tv-cleaner/my-v1/android/platform/src/main/assets/bundled/addons-index.json"
     }
 }
 

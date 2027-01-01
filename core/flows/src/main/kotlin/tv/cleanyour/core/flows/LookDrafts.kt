@@ -2,7 +2,10 @@ package tv.cleanyour.core.flows
 
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import tv.cleanyour.core.model.BlobRef
@@ -25,6 +28,51 @@ import tv.cleanyour.core.spec.ThemeSource
 import tv.cleanyour.core.spec.WidgetsSettings
 import tv.cleanyour.core.store.Clock
 
+// Holds user-edited overrides from the searchable CleanYourTV settings panel in LookAdvancedPage.
+// Uses plain Kotlin primitives so UI modules do not need a direct kotlinx.serialization dependency.
+object CustomLauncherOverrides {
+    private val values = ConcurrentHashMap<String, JsonElement>()
+    private val rawValues = ConcurrentHashMap<String, String>()
+
+    fun setBoolean(key: String, value: Boolean) {
+        values[key] = JsonPrimitive(value)
+        rawValues[key] = value.toString()
+    }
+
+    fun setInt(key: String, value: Int) {
+        values[key] = JsonPrimitive(value)
+        rawValues[key] = value.toString()
+    }
+
+    fun setString(key: String, value: String) {
+        val trimmed = value.trim()
+        if (trimmed.isEmpty()) {
+            remove(key)
+        } else {
+            values[key] = JsonPrimitive(trimmed)
+            rawValues[key] = trimmed
+        }
+    }
+
+    fun remove(key: String) {
+        values.remove(key)
+        rawValues.remove(key)
+    }
+
+    fun clear() {
+        values.clear()
+        rawValues.clear()
+    }
+
+    fun getRaw(key: String): String? = rawValues[key]
+
+    fun allRaw(): Map<String, String> = rawValues.toMap()
+
+    fun isEmpty(): Boolean = values.isEmpty()
+
+    internal fun snapshot(): Map<String, JsonElement> = values.toMap()
+}
+
 // What a draft depends on besides the choice: the dock as the TV shows it (the waiting apps too)
 // and the TV's other apps, the photos it can show (the kept one, one just made, the earlier look's)
 // with their dims, the earlier look and what was last sent (the way back), the TV (LookTv), this
@@ -40,21 +88,13 @@ internal data class LookContext(
     val cards: Boolean = Cards.MANAGE_DEFAULT,
     val keyNames: Boolean = false,
     val tvChanged: Boolean = false,
-    // The dock a send pushes (the saved one, which can still hold an app the TV no longer shows),
-    // null for the dock as shown. The bytes, so the preview, the settings file and Copy, come from it.
     val pushDock: List<PackageName>? = null,
-    // 0.4.7: the dock is the person's own or from before 0.4.7 (HomeChoice.dockChosen), so the bytes
-    // keep fill_dock false; false, a dock the app picked, lets the TV fill free spaces (Look.docOf).
     val dockChosen: Boolean = true,
-    // 0.5.0: the TV's Widgets as its file has them, for the previews (LookPreview.withWidgets); null draws the look's own.
     val widgets: WidgetsSettings? = null,
 ) {
     val dock: List<PackageName> get() = pushDock ?: apps.map { it.pkg }
 }
 
-// RFC-LOOK-SETUP-1 (0.4.0) and look2: the Look choice as both the Look sheet (HomeScreenMachine)
-// and Setup's look step (SetupMachine) make it, so the same choice gives the same draft, the same
-// preview and the same bytes wherever it is made. `edit` is the only place a LookDraft changes.
 internal class LookDrafts(
     private val themes: ThemeSource,
     private val pictures: PictureSource,
@@ -63,20 +103,16 @@ internal class LookDrafts(
 ) {
     fun theme(id: String?): Theme? = id?.let { themes.bundled().firstOrNull { t -> t.id == it } }
 
-    // The look's own apps in a row.
     fun ownColumns(themeId: String?): Int = DockLayers.columnsOf(theme(themeId)?.doc)
 
-    // The apps in a row to keep and send for `columns`: null when it is the look's own or not offered.
     fun override(themeId: String?, columns: Int?): Int? = columns?.takeIf { it in OFFERED && it != ownColumns(themeId) }
 
-    // The gallery of the Picture row: the pictures offered today (a dated one up to its last day).
     fun pictureOptions(): List<PictureOption> {
         val today = clock.today()
         return gallery().filter { Looks.offered(it, today) }
             .map { PictureOption(it.id, it.name, it.wallpaper.path.takeIf { p -> p.startsWith("/") }, it.until, it.backgroundArgb) }
     }
 
-    // The looks on offer today (a dated look up to its last day), with their own pictures as files.
     fun offered(): List<ThemeOption> {
         val today = clock.today()
         return themes.bundled().filter { Looks.offered(it.id, today) }
@@ -87,10 +123,7 @@ internal class LookDrafts(
 
     private fun galleryPicture(id: String?): Picture? = id?.let { gallery().firstOrNull { p -> p.id == it } }
 
-    // A dated picture (Diwali).
     fun datedPicture(id: String?): Boolean = galleryPicture(id)?.until != null
-
-    // Section: a choice to its parts.
 
     fun partsOf(choice: HomeChoice?, tv: LookTv, autoPick: Boolean = true): LookParts {
         val today = clock.today()
@@ -124,7 +157,6 @@ internal class LookDrafts(
     private fun partsOf(d: LookDraft) = LookParts(d.style, d.picture ?: LookPicture.NONE_ID, d.columns, d.names, d.movement, d.lift, d.details,
         d.movementPicked, d.legacyThemeId, d.extras)
 
-    // A picture id as the rules and the push see it; an id this phone cannot show is no picture.
     fun pictureOf(id: String, ctx: LookContext): LookPictureInfo {
         fun photo(of: LookPicture.Of?) = of?.let { LookPictureInfo(id, it.ref, ownDim = (it.dim ?: OwnPicture.DEFAULT_DIM).coerceIn(LookRules.DIM)) }
         return when (id) {
@@ -138,10 +170,8 @@ internal class LookDrafts(
         } ?: LookPictureInfo.NONE
     }
 
-    // Section: the draft.
-
-    private var base: LookDraft? = null      // the draft as it opened: what was last sent (changed, Undo changes)
-    private var pending: Pending? = null     // the note's action (Keep mine, Bring them back, Undo)
+    private var base: LookDraft? = null
+    private var pending: Pending? = null
     private var notes = 0L
 
     private class Pending(val id: Long, val restore: (LookParts) -> LookParts)
@@ -191,8 +221,9 @@ internal class LookDrafts(
             is LookEdit.SetSkyStrength -> detail(rows.skyStrength.enabled) { copy(skyStrength = edit.percent.coerceIn(LookRules.SKY_STRENGTH)) }
             LookEdit.TurnGlowOff -> if (p.style == StyleId.SPOTLIGHT) detail(rows.spotColour.enabled) { copy(spotColour = false) }
                 else detail(rows.glow.enabled) { copy(glow = GlowChoice.NONE) }
-            LookEdit.ResetDetails -> if (rows.resettable == 0) p else {
+            LookEdit.ResetDetails -> if (rows.resettable == 0 && CustomLauncherOverrides.isEmpty()) p else {
                 val before = p
+                CustomLauncherOverrides.clear()
                 noted(LookNoteKind.RESET, { before })
                 touched(p.copy(details = LookDetails(), movement = LookGates.defaultMovement(ctx.tv.ramMb), lift = false, movementPicked = false,
                     extras = LookExtras.DEFAULT))
@@ -229,9 +260,8 @@ internal class LookDrafts(
 
     fun legacyPicture(draft: LookDraft, id: String?): String = id ?: LegacyLooks.of(draft.legacyThemeId).picture
 
-    // Starts with the complete valid baseDoc (so no required key is ever lost), then overlays
-    // only keys already supported by baseDoc plus safe festival/accent keys, while preserving
-    // functional keys and explicit user overrides.
+    // Starts with the complete valid baseDoc, overlays supported theme keys (without overriding
+    // columns/rows_below_dock or explicit user overrides), then applies any CustomLauncherOverrides.
     private fun buildDoc(
         p: LookParts,
         pic: LookPictureInfo,
@@ -241,25 +271,28 @@ internal class LookDrafts(
         fillDock: Boolean,
     ): Pair<LauncherConfigDoc, BlobRef?> {
         val (baseDoc, baseWall) = Look.docOf(p, pic, dock, cards, tv, fillDock = fillDock)
-        val upstream = theme(pic.id) ?: return baseDoc to baseWall
-        val merged = mergeThemeDoc(upstream.doc, baseDoc, p)
-            ?: return baseDoc to (baseWall ?: upstream.wallpaper)
-        return merged to (baseWall ?: upstream.wallpaper)
+        val upstream = theme(pic.id)
+        val merged = mergeDocs(baseDoc, upstream?.doc, p) ?: baseDoc
+        return merged to (baseWall ?: upstream?.wallpaper)
     }
 
-    private fun mergeThemeDoc(
-        themeDoc: LauncherConfigDoc,
+    private fun mergeDocs(
         baseDoc: LauncherConfigDoc,
+        themeDoc: LauncherConfigDoc?,
         p: LookParts,
     ): LauncherConfigDoc? = runCatching {
-        val themeJson = Json.parseToJsonElement(encoder.encode(themeDoc).decodeToString()).jsonObject
         val baseJson = Json.parseToJsonElement(encoder.encode(baseDoc).decodeToString()).jsonObject
+        val themeJson = themeDoc?.let {
+            Json.parseToJsonElement(encoder.encode(it).decodeToString()).jsonObject
+        }
         val d = p.details
         val safeExtraKeys = setOf("festival", "festival_until", "accent_color", "background_color")
         val protectedKeys = buildSet {
             add("dock_apps")
             add("module_cards")
             add("fill_dock")
+            add("columns")
+            add("rows_below_dock")
             add("wallpaper")
             add("wallpaper_rotation_minutes")
             add("wallpaper_folder")
@@ -285,21 +318,38 @@ internal class LookDrafts(
             if (d.sky != null || d.skyStrength != null) add("sky_intensity")
             if (p.names) add("show_labels")
         }
-        val merged = buildJsonObject {
+
+        val withTheme = buildJsonObject {
             for ((k, v) in baseJson) put(k, v)
-            for ((k, v) in themeJson) {
-                if ((k in baseJson || k in safeExtraKeys) && k !in protectedKeys) {
-                    put(k, v)
+            if (themeJson != null) {
+                for ((k, v) in themeJson) {
+                    if ((k in baseJson || k in safeExtraKeys) && k !in protectedKeys) {
+                        put(k, v)
+                    }
                 }
             }
         }
-        when (val r = LauncherConfigCodec.decode(merged.toString().toByteArray(Charsets.UTF_8))) {
+
+        val custom = CustomLauncherOverrides.snapshot()
+        if (custom.isNotEmpty()) {
+            val withCustom = buildJsonObject {
+                for ((k, v) in withTheme) put(k, v)
+                for ((k, v) in custom) {
+                    if (k != "dock_apps" && k != "module_cards") {
+                        put(k, v)
+                    }
+                }
+            }
+            val customDecoded = LauncherConfigCodec.decode(withCustom.toString().toByteArray(Charsets.UTF_8))
+            if (customDecoded is DecodeResult.Ok) return@runCatching customDecoded.doc
+        }
+
+        when (val r = LauncherConfigCodec.decode(withTheme.toString().toByteArray(Charsets.UTF_8))) {
             is DecodeResult.Ok -> r.doc
             is DecodeResult.Rejected -> null
         }
     }.getOrNull()
 
-    // The doc and the wallpaper sending the draft pushes, with the saved dock.
     fun docOf(draft: LookDraft, dock: List<PackageName>, cards: Boolean, ctx: LookContext): Pair<LauncherConfigDoc, BlobRef?> {
         val p = partsOf(draft)
         val pic = pictureOf(p.picture, ctx)

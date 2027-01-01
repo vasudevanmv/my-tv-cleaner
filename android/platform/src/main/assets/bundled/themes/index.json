@@ -1,0 +1,228 @@
+{
+  "upstreamCommit": "bd19f08",
+  "count": 37,
+  "themes": [
+    {
+      "id": "aerial",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "ambient-glass",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "aurora",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "blocky",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "bursa",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "christmas",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "cinematic",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "default",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "diwali",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "dock-glass",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "dussehra",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "family",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "glass",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "glass-gallery",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "halloween",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "istanbul",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "istanbul_v2",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "midnight-glass",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "minimal",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "nature-calm",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "new-year",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "onyx",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "orba",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "patagonia",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "prismui",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "pure-black",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "red-rain",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "retro",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "ridgelines",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "ruska",
+      "hasWallpaper": true,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "scenes",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "six-columns",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": false,
+      "hasScreenshot": true
+    },
+    {
+      "id": "stockholm",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "storm",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "sweden",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "twilight",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    },
+    {
+      "id": "weeb",
+      "hasWallpaper": false,
+      "hasWallpaperCollection": true,
+      "hasScreenshot": true
+    }
+  ]
+}

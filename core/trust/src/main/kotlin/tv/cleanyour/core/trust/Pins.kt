@@ -28,14 +28,14 @@ object TrustRoots {
 // build when the asset differs.
 object PinnedLauncher {
     const val ASSET_NAME = "cleanyourtv-launcher.apk"
-    const val UPSTREAM_COMMIT = "b329a1d756f80663e97d2de29ab593e5b81fff66"
+    const val UPSTREAM_COMMIT = "bd19f087e7cad689bceea9c2f1d95c7c92c11d82"
     const val PACKAGE = "com.gathin.tvhome"
     const val VERSION_CODE = 17L
     const val VERSION_NAME = "3.8"
-    const val SIZE = 638961L
-    const val SHA256 = "4fc9519cd1fa2ba008607ddc2351e1988c51abf7ef525172444b7c5b98884a3f"
+    const val SIZE = 643057L
+    const val SHA256 = "96b35a091ca4d5e8e120547e078f8ae3f7a9b3663746e5f4a76d9d132b581e2c"
     // SHA-256 of the signing certificate (DER), "O=cleanyourtv, CN=Clean Your TV launcher", v2 and v3.
-    const val SIGNER_SHA256 = "f56fa206b8c7842d5a9faa020c0318bd892ecf81cde5e5d77189b12725ef80f1"
+    const val SIGNER_SHA256 = "c84cb525a207637178e8b386b8cb86a902d4763d6dbab56c18b3f2ddb66e7f7f"
 }
 
 // The TV curtain bundled in the phone app (RFC-CURTAIN-1): module :tv:curtain of this repo, built

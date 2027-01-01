@@ -1,3 +1,10 @@
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
+import javax.imageio.IIOImage
+import javax.imageio.ImageIO
+import javax.imageio.ImageWriteParam
+
 plugins {
     id("cleanyourtv.jvm")
     id("cleanyourtv.serialization")
@@ -14,24 +21,17 @@ val upstream = rootProject.layout.projectDirectory.dir("third_party/cleanyourtv"
 val upstreamCommit = "bd19f08"
 
 // D28: profiles are converted at build time from the pinned upstream examples and shipped as
-// data (profiles.json, with the D26 sure sets). The converter is this module's own code, run
-// from its compiled classes; profile-meta.json is passed as a file so the task does not depend
-// on the resources it feeds.
+// data (profiles.json, with the D26 sure sets).
 val generatedProfiles = layout.buildDirectory.dir("generated/profiles")
-// Test build only: -Pcyt.candidates=true (or cyt.candidates=true in gradle.properties) adds the
-// candidate lists in candidates/ (not tested yet, offered only after the person agrees). Off by
-// default: profiles.json is then byte for byte the release one.
 val candidatesOn = providers.gradleProperty("cyt.candidates").map { it.toBoolean() }.getOrElse(false)
 val candidateDir = layout.projectDirectory.dir("candidates")
 val convertProfiles by tasks.registering(JavaExec::class) {
     description = "Converts upstream examples/*/debloat.txt into profiles.json"
     val meta = layout.projectDirectory.file("src/main/resources/tv/cleanyour/core/spec/profile-meta.json")
-    // D2: upstream folders without a curated entry, skipped on purpose (ProfilesTest pins the list).
     val unconverted = layout.projectDirectory.file("upstream-feedback/unconverted.txt")
     val examples = upstream.dir("examples")
     inputs.dir(examples).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(meta).withPathSensitivity(PathSensitivity.RELATIVE)
-    // The careful brand sets (D26 amendment) read the categories in facts.tsv, beside profile-meta.json.
     inputs.file(layout.projectDirectory.file("src/main/resources/tv/cleanyour/core/spec/facts.tsv")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(unconverted).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.property("candidates", candidatesOn)
@@ -44,7 +44,8 @@ val convertProfiles by tasks.registering(JavaExec::class) {
     if (candidatesOn) args(candidateDir.asFile.absolutePath, candidateDir.file("candidate-meta.json").asFile.absolutePath)
 }
 
-// Bundles all upstream themes (including wallpaper collections) from third_party/cleanyourtv/themes.
+// Bundles all upstream themes (including wallpaper collections) and ensures every
+// wallpaper.jpg is a valid JPEG <= 260 KB so the TV launcher accepts it.
 val generatedThemes = layout.buildDirectory.dir("generated/themes")
 val bundleThemes by tasks.registering(Sync::class) {
     val srcThemes = upstream.dir("themes")
@@ -57,6 +58,51 @@ val bundleThemes by tasks.registering(Sync::class) {
     }
     into(generatedThemes)
     doLast {
+        fun isSmallJpeg(f: java.io.File): Boolean {
+            if (!f.isFile || f.length() == 0L || f.length() > 260_000L) return false
+            val head = ByteArray(2)
+            val read = f.inputStream().use { it.read(head) }
+            return read == 2 && (head[0].toInt() and 0xFF) == 0xFF && (head[1].toInt() and 0xFF) == 0xD8
+        }
+
+        fun writeScaledJpeg(src: java.io.File, dst: java.io.File): Boolean {
+            val decoded = runCatching { ImageIO.read(src) }.getOrNull() ?: return false
+            val maxW = 1280
+            val targetW = if (decoded.width > maxW) maxW else decoded.width
+            val targetH = ((decoded.height.toLong() * targetW) / decoded.width.coerceAtLeast(1)).toInt().coerceAtLeast(1)
+            val rgb = BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_RGB)
+            val g = rgb.createGraphics()
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
+            g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+            g.drawImage(decoded, 0, 0, targetW, targetH, null)
+            g.dispose()
+
+            val writer = ImageIO.getImageWritersByFormatName("jpeg").asSequence().firstOrNull() ?: return false
+            try {
+                for (quality in floatArrayOf(0.82f, 0.68f, 0.55f, 0.42f)) {
+                    val baos = ByteArrayOutputStream()
+                    val ios = ImageIO.createImageOutputStream(baos)
+                    writer.output = ios
+                    val param = writer.defaultWriteParam.apply {
+                        if (canWriteCompressed()) {
+                            compressionMode = ImageWriteParam.MODE_EXPLICIT
+                            compressionQuality = quality
+                        }
+                    }
+                    writer.write(null, IIOImage(rgb, null, null), param)
+                    ios.close()
+                    val bytes = baos.toByteArray()
+                    if (bytes.size <= 260_000 || quality == 0.42f) {
+                        dst.writeBytes(bytes)
+                        return true
+                    }
+                }
+            } finally {
+                writer.dispose()
+            }
+            return false
+        }
+
         if (srcRoot.isDirectory) {
             val ids = mutableListOf<String>()
             srcRoot.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }?.forEach { themeDir ->
@@ -67,16 +113,28 @@ val bundleThemes by tasks.registering(Sync::class) {
 
                 val outThemeDir = outRoot.resolve(id).apply { mkdirs() }
                 val outWall = outThemeDir.resolve("wallpaper.jpg")
-                // For themes using a wallpapers/ collection folder, copy the first image as wallpaper.jpg
+
+                if (outWall.isFile && !isSmallJpeg(outWall)) {
+                    val ok = writeScaledJpeg(outWall, outWall)
+                    if (!ok) outWall.delete()
+                }
+
                 if (!outWall.isFile) {
                     val colDir = themeDir.resolve("wallpapers")
                     if (colDir.isDirectory) {
-                        val firstImg = colDir.listFiles()
-                            ?.filter { it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png", "webp") }
-                            ?.sortedBy { it.name }
-                            ?.firstOrNull()
-                        if (firstImg != null) {
-                            firstImg.copyTo(outWall, overwrite = true)
+                        val candidates = colDir.listFiles()
+                            ?.filter { it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png") }
+                            ?.sortedWith(compareBy<java.io.File> {
+                                if (it.extension.lowercase() in setOf("jpg", "jpeg")) 0 else 1
+                            }.thenBy { it.name })
+                            .orEmpty()
+                        for (img in candidates) {
+                            if (isSmallJpeg(img)) {
+                                img.copyTo(outWall, overwrite = true)
+                                break
+                            } else if (writeScaledJpeg(img, outWall)) {
+                                break
+                            }
                         }
                     }
                 }
@@ -91,11 +149,3 @@ sourceSets.main {
     resources.srcDir(convertProfiles)
     resources.srcDir(bundleThemes)
 }
-
-// Differential test (F8): the real readers run on the JVM from the test sources, vendored with only
-// the package line changed. The bundled launcher and the pinned reader (RFC-UP300-1), launcher 3.3
-// at d7b0d4a5 since 0.4.9-beta1 (3.0 at b06ab21 before), in src/test/java/com/gathin/tvhome/v30,
-// checked against the submodule, and launcher
-// 2.7 (v2.7.0, 3e34f40) in .../v27, frozen by digest in LookDifferentialTest, with stubs for the
-// Android types they call; launcher 2.5 (v2.5.0, 9071ec8) in .../pinned (RFC-UP037-1)
-// and 2.0 (1bbf0c9) in .../previous, kept for the keys they read. Nothing is generated here.

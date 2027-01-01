@@ -6,547 +6,547 @@
       "id": "ad-blocking",
       "apk": "ad-blocking.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/ad-blocking.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.adblocking",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25304,
       "sha256": "8b7ec2929b1182c578f7ca7e01a9b0f3df2a958a1c984a113752dba81385a4a8",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "airplay-status",
       "apk": "airplay-status.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/airplay-status.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.airplaystatus",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
       "sha256": "826b380c871ae8de5a46d434a42d5a3593d59f315a0cd19ce3be68aeae76e0af",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "bluetooth-connect",
       "apk": "bluetooth-connect.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/bluetooth-connect.apk",
-      "package": "14",
+      "package": "com.gathin.btconnect",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
       "sha256": "47cc72e7aa3221b348e06ac6716efc9f679c0915432b1fb57ef1e6a7dbb0d188",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "bluetooth-toggle",
       "apk": "bluetooth-toggle.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/bluetooth-toggle.apk",
-      "package": "14",
+      "package": "io.github.justinnewman.bluetoothtoggle",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21388,
       "sha256": "558f89e09b7942b77b23b26c8b98e386a6389eab2e2725f619a541f714b8e079",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "brightness",
       "apk": "brightness.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/brightness.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.brightness",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 29400,
       "sha256": "34de8a80100decd6850ddf49ede3909d91c8feca99498022dd3bac1514cbbc1f",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "continue-watching",
       "apk": "continue-watching.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/continue-watching.apk",
-      "package": "14",
+      "package": "io.github.kanishksachdeva.continuewatching",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25416,
       "sha256": "1c679519d46f925faa8b27d3be466ac0949fc5b93db191c3e9c92bdfdbc78aa3",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "cuckoo-clock",
       "apk": "cuckoo-clock.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/cuckoo-clock.apk",
-      "package": "14",
+      "package": "io.github.magicdude4eva.cuckooclock",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 25136,
       "sha256": "d6fae8f8105b586d7609844adbf7a909cb49e6af4ff960b6eadb7b4d19429b61",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "digital-rain",
       "apk": "digital-rain.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/digital-rain.apk",
-      "package": "14",
+      "package": "io.github.dennisoleary.digitalrain",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 12848,
       "sha256": "85cbc67fff362fd82c19a38a226c4ef24875ab88e33a15c2f23d57da6c491ebc",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "files-card",
       "apk": "files-card.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/files-card.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.filescard",
       "versionName": "0.1.3",
       "versionCode": "4",
       "size": 12904,
       "sha256": "cc4e63602e45cb844fbcb7de5ad61b2bf69f41f20cafe9b08574988dd6d8117d",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "fireplace",
       "apk": "fireplace.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/fireplace.apk",
-      "package": "14",
+      "package": "io.github.cleanyourtv.fireplace",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 29232,
       "sha256": "4133db32254850e9cbfc998238b0853890af875e69db4d82159d40ecad217510",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "floating-clock",
       "apk": "floating-clock.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/floating-clock.apk",
-      "package": "14",
+      "package": "io.github.shiruiliu.floatingclock",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 70304,
       "sha256": "76b0c6dda76749f95ca5b69a533196be5abf44dfd2ed9e6c0e9349784f050de9",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "frigate-glance",
       "apk": "frigate-glance.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/frigate-glance.apk",
-      "package": "14",
+      "package": "io.github.nickld.frigateglance",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 609020,
       "sha256": "39f492a7e1129f33c1ea517143df1ca68075cad416c259d85dc8c203c96d2ff6",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "game-day",
       "apk": "game-day.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/game-day.apk",
-      "package": "14",
+      "package": "io.github.justinnewman.gameday",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 54312,
       "sha256": "69a0647ed43d6fe94d216eff82fa66525fe32701e592921bbcc1bb5dc7a7dfe0",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "haunted",
       "apk": "haunted.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/haunted.apk",
-      "package": "14",
+      "package": "com.gathin.haunted",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 979973,
       "sha256": "ea46d5ff18d72c8473640a97fd265e4ac520969048670c357c5cd4d9e0e2a769",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "headphones",
       "apk": "headphones.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/headphones.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.headphones",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 25248,
       "sha256": "2a3c21bce405951c7911aad9a0a880514509a5e834af738f03568302fc9f2ba2",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "hindi-panchang",
       "apk": "hindi-panchang.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/hindi-panchang.apk",
-      "package": "14",
+      "package": "com.gathin.hindipanchang",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 1397968,
       "sha256": "e65bd5849718fc322efbf57cfd1a387a37f22df52118181514de59b299e35b52",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "hindu-calendar",
       "apk": "hindu-calendar.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/hindu-calendar.apk",
-      "package": "14",
+      "package": "io.github.yourvoldemort.panchang",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 33272,
       "sha256": "775f3eaf87c6cb389e951d4d834098ee205d7efc21769abce9e2b70011d8c93a",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "jain-panchang",
       "apk": "jain-panchang.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/jain-panchang.apk",
-      "package": "14",
+      "package": "com.jainpanchang.tv",
       "versionName": "1.1",
       "versionCode": "2",
       "size": 115371,
       "sha256": "8a374886b421c56b911583d9e274be4915861d9a5cb4eff59272231d291c9dd1",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "jewish-calendar",
       "apk": "jewish-calendar.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/jewish-calendar.apk",
-      "package": "14",
+      "package": "com.lionlev.tv.jewishcalendar",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
       "sha256": "2a38ea4d18ff2830466a84ca8118180be962b5e5208f65efa1ef64fd50f04584",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "koi-pond",
       "apk": "koi-pond.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/koi-pond.apk",
-      "package": "14",
+      "package": "io.github.nottoobright.koipond",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 41520,
       "sha256": "e18219df0a6ff3b63bb52565d688a69338b4abe83466d6e5115a94e3bc952bf6",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "lich-van-nien",
       "apk": "lich-van-nien.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/lich-van-nien.apk",
-      "package": "14",
+      "package": "com.tungpv.lichvannien",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 501056,
       "sha256": "90c2793534c8a26cdfe73f64412f0b82e3fb7c800b4321a893507acdbfd4fca6",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "marble-clock",
       "apk": "marble-clock.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/marble-clock.apk",
-      "package": "14",
+      "package": "io.github.magicdude4eva.marbleclock",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21040,
       "sha256": "83fbfc029c077efd46ce028d5fe22d11901d07ef46f150bcf21d49a9ec0fc3bf",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "neon-dream",
       "apk": "neon-dream.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/neon-dream.apk",
-      "package": "14",
+      "package": "io.github.smartgenius2.neondream",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 21096,
       "sha256": "9b70acc84766639adcf1eca0599905e39f5f6fe09e1e3688ff85e3fa98327fcf",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "nepali-calendar",
       "apk": "nepali-calendar.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/nepali-calendar.apk",
-      "package": "14",
+      "package": "com.oneyuv.tv.nepalicalendar",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
       "sha256": "73bb01b5a0220a857ace84acc9016b97f1dc5e069e9a22f7cd7ef3d3e277b3f9",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "night-train",
       "apk": "night-train.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/night-train.apk",
-      "package": "14",
+      "package": "io.github.magicdude4eva.nighttrain",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 70192,
       "sha256": "22979d7f24bbf51440c5d3e48080c110f9e89d085e6756f61c9403c8098df6de",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "orrery",
       "apk": "orrery.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/orrery.apk",
-      "package": "14",
+      "package": "io.github.magicdude4eva.orrery",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 33390,
       "sha256": "a87163d24dfe405f1b8dd79d641d9bd97e07c145a730ee49535053270e17713b",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "photo-prints",
       "apk": "photo-prints.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/photo-prints.apk",
-      "package": "14",
+      "package": "io.github.shivamsingh262.photoprints",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 82984,
       "sha256": "034f7bbc5d71cc28f8d5e74afed95fa8215374533bf66e525407bca6ab96fc91",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "prayer-times",
       "apk": "prayer-times.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/prayer-times.apk",
-      "package": "14",
+      "package": "com.majnioui.tv.prayer",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 168888,
       "sha256": "1b3231113c60888a523f1aacaaa11a903070ed6b17e98c7c7cb5662e038fab7b",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "preview-rows",
       "apk": "preview-rows.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/preview-rows.apk",
-      "package": "14",
+      "package": "io.github.jain05vaibhav.previewrows",
       "versionName": "0.1.0",
       "versionCode": "1",
       "size": 29400,
       "sha256": "5215f71c4d98338e750da20848393ebda65bf45f3deb8d45a4de961959fe49c5",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "quiet-hours",
       "apk": "quiet-hours.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/quiet-hours.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.quiethours",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 21152,
       "sha256": "36c0329119dff8bf7e084318069b6970a114d08dc7dc3c8981fb696c8ddb8e20",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "releases",
       "apk": "releases.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/releases.apk",
-      "package": "14",
+      "package": "dev.mpauwels.releases",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 33608,
       "sha256": "defb69968c45bbb3ae23801d638ba11c3c72c9b7ba77c0067a05c6c3e9b355a8",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "remote-access",
       "apk": "remote-access.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/remote-access.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.remoteaccess",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
       "sha256": "b7c619d5f52692baf5be6a1c49940b5e49c609c3f221195f5e282a4b42d6bff2",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "scoreboard",
       "apk": "scoreboard.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/scoreboard.apk",
-      "package": "14",
+      "package": "com.poppy.scoreboard",
       "versionName": "1.0.0",
       "versionCode": "1",
       "size": 570559,
       "sha256": "b8ac81a5e4c23ee6082387622f28d911282984f8583e49da827aba012a5dfaa9",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "smart-home",
       "apk": "smart-home.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/smart-home.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.smarthome",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 29792,
       "sha256": "5a3f08152a75be3a4d98a1873c8380e6ebbc42f3c520282ef8000a13e0521f24",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "sound-check",
       "apk": "sound-check.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/sound-check.apk",
-      "package": "14",
+      "package": "io.github.betelheize.soundcheck",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 46235,
       "sha256": "1ac35e39433c5e1003acf7d2b8a4c351a7a173278952e86b2abbfc1f41dcac59",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "sources",
       "apk": "sources.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/sources.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.sources",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 17056,
       "sha256": "7e86a62ca5902700a71df66b66acf1c4cc5086d8c9a4ac47b4652c042b5cabe7",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "startup-branding",
       "apk": "startup-branding.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/startup-branding.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.startupbranding",
       "versionName": "0.1",
       "versionCode": "1",
       "size": 33440,
       "sha256": "bf6c8cef942da2e7b177905b43bb338f3ade4b45f7a236432d16f113a0c2bfbc",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "tatami",
       "apk": "tatami.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/tatami.apk",
-      "package": "14",
+      "package": "io.github.pbanddev.tatami",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 74344,
       "sha256": "46536368b4419c769dee210d4e1cd0126cd5045a6a9f7f2164b3148e3056530e",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "tv-hub",
       "apk": "tv-hub.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/tv-hub.apk",
-      "package": "14",
+      "package": "io.github.maxhayim.tvhub",
       "versionName": "0.1.0",
       "versionCode": "1",
       "size": 1203231,
       "sha256": "f48a3e173acfab186e6119ad64e8410a10bbf435cce06f575536a7b620c24e87",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "weather",
       "apk": "weather.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/weather.apk",
-      "package": "14",
+      "package": "io.github.sumyabazar1.weather",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 50005,
       "sha256": "61a38e15c0c750749b890ebf4b0303bf0cce2853b28e2504a6e93033d11553db",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "winter-cabin",
       "apk": "winter-cabin.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/winter-cabin.apk",
-      "package": "14",
+      "package": "io.github.tylerbuza.wintercabin",
       "versionName": "1.0",
       "versionCode": "1",
       "size": 20984,
       "sha256": "7b2401ca597aaddf456e4e312273c09672c09bf276ef4d171d15404450ed0c6a",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     },
     {
       "id": "world-clock",
       "apk": "world-clock.apk",
       "url": "https://github.com/vasudevanmv/my-tv-cleaner/releases/download/addons-latest/world-clock.apk",
-      "package": "14",
+      "package": "io.github.savioronezero.worldclock",
       "versionName": "0.2",
       "versionCode": "2",
       "size": 49880,
       "sha256": "5081741397b5acd1c48c88686a1620c45f62b4c21f5539b5a1e36afd85527316",
       "signerSha256": "92675d80cfd6eae99ca3619a1f434f08e833e111f0d423765151d9c38d1ce9dc",
       "minSdk": 26,
-      "releasedAt": "2027-01-01T15:46:23Z"
+      "releasedAt": "2027-01-01T18:01:30Z"
     }
   ]
 }

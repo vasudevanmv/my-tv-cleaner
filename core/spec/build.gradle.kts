@@ -44,22 +44,45 @@ val convertProfiles by tasks.registering(JavaExec::class) {
     if (candidatesOn) args(candidateDir.asFile.absolutePath, candidateDir.file("candidate-meta.json").asFile.absolutePath)
 }
 
-// All upstream themes from the pinned third_party/cleanyourtv/themes/ folder.
+// Bundles all upstream themes (including wallpaper collections) from third_party/cleanyourtv/themes.
+val generatedThemes = layout.buildDirectory.dir("generated/themes")
 val bundleThemes by tasks.registering(Sync::class) {
-    from(upstream.dir("themes")) {
+    val srcThemes = upstream.dir("themes")
+    inputs.dir(srcThemes).withPathSensitivity(PathSensitivity.RELATIVE)
+    from(srcThemes) {
         include("*/config.json", "*/wallpaper.jpg")
         into("tv/cleanyour/core/spec/themes")
     }
-    into(layout.buildDirectory.dir("generated/themes"))
+    into(generatedThemes)
     doLast {
-        val themesDir = destinationDir.resolve("tv/cleanyour/core/spec/themes")
-        if (themesDir.isDirectory) {
-            val ids = themesDir.listFiles()
-                ?.filter { it.isDirectory && it.resolve("config.json").isFile }
-                ?.map { it.name }
-                ?.sorted()
-                .orEmpty()
-            themesDir.resolve("index.txt").writeText(ids.joinToString("\n"))
+        val outRoot = generatedThemes.get().asFile.resolve("tv/cleanyour/core/spec/themes")
+        val srcRoot = srcThemes.asFile
+        if (srcRoot.isDirectory) {
+            val ids = mutableListOf<String>()
+            srcRoot.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }?.forEach { themeDir ->
+                val configFile = themeDir.resolve("config.json")
+                if (!configFile.isFile) return@forEach
+                val id = themeDir.name
+                ids.add(id)
+
+                val outThemeDir = outRoot.resolve(id).apply { mkdirs() }
+                val outWall = outThemeDir.resolve("wallpaper.jpg")
+                // For themes using a wallpapers/ collection folder, copy the first image as wallpaper.jpg
+                if (!outWall.isFile) {
+                    val colDir = themeDir.resolve("wallpapers")
+                    if (colDir.isDirectory) {
+                        val firstImg = colDir.listFiles()
+                            ?.filter { it.isFile && it.extension.lowercase() in setOf("jpg", "jpeg", "png", "webp") }
+                            ?.sortedBy { it.name }
+                            ?.firstOrNull()
+                        if (firstImg != null) {
+                            firstImg.copyTo(outWall, overwrite = true)
+                        }
+                    }
+                }
+            }
+            outRoot.mkdirs()
+            outRoot.resolve("index.txt").writeText(ids.joinToString("\n") + "\n")
         }
     }
 }

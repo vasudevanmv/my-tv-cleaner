@@ -44,13 +44,24 @@ val convertProfiles by tasks.registering(JavaExec::class) {
     if (candidatesOn) args(candidateDir.asFile.absolutePath, candidateDir.file("candidate-meta.json").asFile.absolutePath)
 }
 
-// The three bundled themes, from the pinned upstream themes/ folder.
+// All upstream themes from the pinned third_party/cleanyourtv/themes/ folder.
 val bundleThemes by tasks.registering(Sync::class) {
     from(upstream.dir("themes")) {
-        include("default/config.json", "aurora/config.json", "aurora/wallpaper.jpg", "six-columns/config.json")
+        include("*/config.json", "*/wallpaper.jpg")
         into("tv/cleanyour/core/spec/themes")
     }
     into(layout.buildDirectory.dir("generated/themes"))
+    doLast {
+        val themesDir = destinationDir.resolve("tv/cleanyour/core/spec/themes")
+        if (themesDir.isDirectory) {
+            val ids = themesDir.listFiles()
+                ?.filter { it.isDirectory && it.resolve("config.json").isFile }
+                ?.map { it.name }
+                ?.sorted()
+                .orEmpty()
+            themesDir.resolve("index.txt").writeText(ids.joinToString("\n"))
+        }
+    }
 }
 
 sourceSets.main {

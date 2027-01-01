@@ -14,7 +14,7 @@ on:
         type: boolean
         default: true
       build_addons:
-        description: "Build & index optional add-ons (plugins) as artifacts"
+        description: "Build, sign, and publish add-ons (plugins) to GitHub Release 'addons-latest'"
         type: boolean
         default: false
       addons_filter:
@@ -89,6 +89,8 @@ jobs:
           UPSTREAM_FULL_SHA: ${{ steps.upstream.outputs.full_sha }}
           LAUNCHER_KEYSTORE_B64: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
           LAUNCHER_KEYSTORE_PASS: ${{ secrets.LAUNCHER_KEYSTORE_PASS }}
+          LAUNCHER_KEY_ALIAS: ${{ secrets.LAUNCHER_KEY_ALIAS }}
+          LAUNCHER_KEY_PASS: ${{ secrets.LAUNCHER_KEY_PASS }}
         run: |
           set -euo pipefail
           WORK=$(mktemp -d)
@@ -103,21 +105,29 @@ jobs:
           UNSIGNED=$(ls "$WORK/launcher/app/build/outputs/apk/release/"*.apk | head -1)
           BT=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -1)
 
+          SIGN_ARGS=()
           if [ -n "${LAUNCHER_KEYSTORE_B64:-}" ] && [ -n "${LAUNCHER_KEYSTORE_PASS:-}" ]; then
-            printf '%s' "$LAUNCHER_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$WORK/launcher.p12"
-            KS_PASS="$LAUNCHER_KEYSTORE_PASS"
+            printf '%s' "$LAUNCHER_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$WORK/launcher.ks"
+            SIGN_ARGS+=(--ks "$WORK/launcher.ks" --ks-pass "env:LAUNCHER_KEYSTORE_PASS")
+            if [ -n "${LAUNCHER_KEY_ALIAS:-}" ]; then
+              SIGN_ARGS+=(--ks-key-alias "$LAUNCHER_KEY_ALIAS")
+            fi
+            if [ -n "${LAUNCHER_KEY_PASS:-}" ]; then
+              SIGN_ARGS+=(--key-pass "env:LAUNCHER_KEY_PASS")
+            fi
             echo "Using persistent LAUNCHER_KEYSTORE_B64 secret."
           else
             KS_PASS="my-tv-cleaner-temp-pass"
-            keytool -genkeypair -v -keystore "$WORK/launcher.p12" -storetype PKCS12 \
+            keytool -genkeypair -v -keystore "$WORK/launcher.ks" -storetype PKCS12 \
               -storepass "$KS_PASS" -alias launcher -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=My TV Cleaner Launcher, O=my-tv-cleaner"
+            SIGN_ARGS+=(--ks "$WORK/launcher.ks" --ks-pass "pass:$KS_PASS")
             echo "NOTE: Signed launcher with temporary key. Add LAUNCHER_KEYSTORE_B64 + LAUNCHER_KEYSTORE_PASS secrets for seamless in-place launcher updates."
           fi
 
           "$BT/zipalign" -f -p 4 "$UNSIGNED" "$WORK/aligned.apk"
           mkdir -p android/platform/src/main/assets/bundled
-          "$BT/apksigner" sign --ks "$WORK/launcher.p12" --ks-type PKCS12 --ks-pass "pass:$KS_PASS" \
+          "$BT/apksigner" sign "${SIGN_ARGS[@]}" \
             --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
             --out android/platform/src/main/assets/bundled/cleanyourtv-launcher.apk "$WORK/aligned.apk"
 
@@ -215,13 +225,17 @@ jobs:
           print(f"Synced {len(themes)} themes to {dst_root}")
           EOF
 
-      - name: Build and index optional add-ons (plugins) from Gathin23/cleanyourtv
+      - name: Build, sign, index, and publish add-ons (plugins) to GitHub Release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_addons }}
         env:
+          GH_TOKEN: ${{ github.token }}
+          ADDONS_TAG: addons-latest
           ADDONS_FILTER: ${{ inputs.addons_filter }}
           UPSTREAM_SHORT_SHA: ${{ steps.upstream.outputs.short_sha }}
           LAUNCHER_KEYSTORE_B64: ${{ secrets.LAUNCHER_KEYSTORE_B64 }}
           LAUNCHER_KEYSTORE_PASS: ${{ secrets.LAUNCHER_KEYSTORE_PASS }}
+          LAUNCHER_KEY_ALIAS: ${{ secrets.LAUNCHER_KEY_ALIAS }}
+          LAUNCHER_KEY_PASS: ${{ secrets.LAUNCHER_KEY_PASS }}
         run: |
           set -euo pipefail
           mkdir -p dist-addons android/platform/src/main/assets/bundled
@@ -229,18 +243,27 @@ jobs:
           WORK=$(mktemp -d)
           trap 'rm -rf "$WORK"' EXIT
 
+          SIGN_ARGS=()
           if [ -n "${LAUNCHER_KEYSTORE_B64:-}" ] && [ -n "${LAUNCHER_KEYSTORE_PASS:-}" ]; then
-            printf '%s' "$LAUNCHER_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$WORK/addon.p12"
-            KS_PASS="$LAUNCHER_KEYSTORE_PASS"
+            printf '%s' "$LAUNCHER_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$WORK/addon.ks"
+            SIGN_ARGS+=(--ks "$WORK/addon.ks" --ks-pass "env:LAUNCHER_KEYSTORE_PASS")
+            if [ -n "${LAUNCHER_KEY_ALIAS:-}" ]; then
+              SIGN_ARGS+=(--ks-key-alias "$LAUNCHER_KEY_ALIAS")
+            fi
+            if [ -n "${LAUNCHER_KEY_PASS:-}" ]; then
+              SIGN_ARGS+=(--key-pass "env:LAUNCHER_KEY_PASS")
+            fi
           else
             KS_PASS="my-tv-cleaner-temp-pass"
-            keytool -genkeypair -v -keystore "$WORK/addon.p12" -storetype PKCS12 \
+            keytool -genkeypair -v -keystore "$WORK/addon.ks" -storetype PKCS12 \
               -storepass "$KS_PASS" -alias launcher -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=My TV Cleaner Addons, O=my-tv-cleaner"
+            SIGN_ARGS+=(--ks "$WORK/addon.ks" --ks-pass "pass:$KS_PASS")
           fi
 
           SELECTED="${ADDONS_FILTER//,/ }"
           BUILT_JSON="$WORK/addons_built.jsonl"
+          RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           : > "$BUILT_JSON"
 
           for dir in third_party/cleanyourtv/addons/*; do
@@ -273,17 +296,20 @@ jobs:
               if [ -n "$UNSIGNED" ]; then
                 "$BT/zipalign" -f -p 4 "$UNSIGNED" "$WORK/${name}-aligned.apk"
                 OUT_APK="dist-addons/${name}.apk"
-                "$BT/apksigner" sign --ks "$WORK/addon.p12" --ks-type PKCS12 --ks-pass "pass:$KS_PASS" \
+                "$BT/apksigner" sign "${SIGN_ARGS[@]}" \
                   --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
                   --out "$OUT_APK" "$WORK/${name}-aligned.apk"
                 SHA=$(sha256sum "$OUT_APK" | cut -d' ' -f1)
                 SIZE=$(wc -c < "$OUT_APK" | tr -d ' ')
-                BADGING=$("$BT/aapt2" dump badging "$OUT_APK" | head -1)
-                PKG=$(echo "$BADGING" | sed -n "s/.*name='\([^']*\)'.*/\1/p")
-                VCODE=$(echo "$BADGING" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
-                VNAME=$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
-                python3 -c 'import json,sys; print(json.dumps({"id":sys.argv[1],"apk":sys.argv[2],"package":sys.argv[3],"versionName":sys.argv[4],"versionCode":sys.argv[5],"size":int(sys.argv[6]),"sha256":sys.argv[7]}))' \
-                  "$name" "${name}.apk" "$PKG" "$VNAME" "$VCODE" "$SIZE" "$SHA" >> "$BUILT_JSON"
+                SIGNER_SHA=$("$BT/apksigner" verify --print-certs "$OUT_APK" | grep -i "SHA-256 digest:" | head -1 | awk '{print $NF}' | tr -d '[:space:]')
+                BADGING=$("$BT/aapt2" dump badging "$OUT_APK")
+                PKG=$(echo "$BADGING" | head -1 | sed -n "s/.*name='\([^']*\)'.*/\1/p")
+                VCODE=$(echo "$BADGING" | head -1 | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
+                VNAME=$(echo "$BADGING" | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+                MINSDK=$(echo "$BADGING" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
+                URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${ADDONS_TAG}/${name}.apk"
+                python3 -c 'import json,sys; print(json.dumps({"id":sys.argv[1],"apk":sys.argv[2],"url":sys.argv[3],"package":sys.argv[4],"versionName":sys.argv[5],"versionCode":sys.argv[6],"size":int(sys.argv[7]),"sha256":sys.argv[8],"signerSha256":sys.argv[9],"minSdk":int(sys.argv[10] or 26),"releasedAt":sys.argv[11]}))' \
+                  "$name" "${name}.apk" "$URL" "$PKG" "$VNAME" "$VCODE" "$SIZE" "$SHA" "$SIGNER_SHA" "$MINSDK" "$RELEASED_AT" >> "$BUILT_JSON"
               fi
             else
               echo "::warning::Skipping add-on $name (build failed)"
@@ -303,6 +329,19 @@ jobs:
           pathlib.Path("android/platform/src/main/assets/bundled/addons-index.json").write_text(out_txt, encoding="utf-8")
           print(f"Indexed {len(items)} add-ons.")
           EOF
+
+          if ls dist-addons/*.apk >/dev/null 2>&1; then
+            if gh release view "$ADDONS_TAG" >/dev/null 2>&1; then
+              gh release upload "$ADDONS_TAG" dist-addons/*.apk dist-addons/addons-index.json --clobber
+            else
+              gh release create "$ADDONS_TAG" dist-addons/*.apk dist-addons/addons-index.json \
+                --target "$GITHUB_SHA" \
+                --title "CleanYourTV Add-ons (${ADDONS_TAG})" \
+                --notes "Auto-built add-on APKs synced from Gathin23/cleanyourtv @ ${UPSTREAM_SHORT_SHA}."
+            fi
+          else
+            echo "::warning::No add-on APKs were built; skipping GitHub Release upload."
+          fi
 
       - name: Verify profiles, trust pins, and build fullDebug APK
         run: |

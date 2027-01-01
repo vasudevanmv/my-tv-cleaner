@@ -48,6 +48,8 @@ val convertProfiles by tasks.registering(JavaExec::class) {
 val generatedThemes = layout.buildDirectory.dir("generated/themes")
 val bundleThemes by tasks.registering(Sync::class) {
     val srcThemes = upstream.dir("themes")
+    val srcRoot = srcThemes.asFile
+    val outRoot = generatedThemes.get().asFile.resolve("tv/cleanyour/core/spec/themes")
     inputs.dir(srcThemes).withPathSensitivity(PathSensitivity.RELATIVE)
     from(srcThemes) {
         include("*/config.json", "*/wallpaper.jpg")
@@ -55,8 +57,6 @@ val bundleThemes by tasks.registering(Sync::class) {
     }
     into(generatedThemes)
     doLast {
-        val outRoot = generatedThemes.get().asFile.resolve("tv/cleanyour/core/spec/themes")
-        val srcRoot = srcThemes.asFile
         if (srcRoot.isDirectory) {
             val ids = mutableListOf<String>()
             srcRoot.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }?.forEach { themeDir ->

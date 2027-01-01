@@ -307,7 +307,7 @@ jobs:
                 SIZE=$(wc -c < "$OUT_APK" | tr -d ' ')
                 SIGNER_SHA=$("$BT/apksigner" verify --print-certs "$OUT_APK" | grep -i "SHA-256 digest:" | head -1 | awk '{print $NF}' | tr -d '[:space:]')
                 BADGING=$("$BT/aapt2" dump badging "$OUT_APK")
-                PKG=$(echo "$BADGING" | head -1 | sed -n "s/.*name='\([^']*\)'.*/\1/p")
+                PKG=$(echo "$BADGING" | head -1 | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
                 VCODE=$(echo "$BADGING" | head -1 | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
                 VNAME=$(echo "$BADGING" | head -1 | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
                 MINSDK=$(echo "$BADGING" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
